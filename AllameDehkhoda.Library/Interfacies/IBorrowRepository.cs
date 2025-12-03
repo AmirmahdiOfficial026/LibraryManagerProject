@@ -1,0 +1,9 @@
+﻿using AllameDehkhoda.Domain.Entities;
+
+namespace AllameDehkhoda.Domain.Interfacies
+{
+    public interface IBorrowRepository : IRepository<Borrow>
+    {
+        Task<List<Borrow>> GetAllBorrowReportAsync(DateTime fromDate, DateTime toDate, string? ssn, string? titleBook,string? status);
+    }
+}

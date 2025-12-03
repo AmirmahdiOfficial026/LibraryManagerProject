@@ -1,0 +1,11 @@
+E:\amirmahdi\VSCode\.Back End\Project For Onion Architecture\AllameDehkhoda\AllameDehkhoda.Library\bin\Debug\net8.0\AllameDehkhoda.Domain.deps.json
+E:\amirmahdi\VSCode\.Back End\Project For Onion Architecture\AllameDehkhoda\AllameDehkhoda.Library\bin\Debug\net8.0\AllameDehkhoda.Domain.dll
+E:\amirmahdi\VSCode\.Back End\Project For Onion Architecture\AllameDehkhoda\AllameDehkhoda.Library\bin\Debug\net8.0\AllameDehkhoda.Domain.pdb
+E:\amirmahdi\VSCode\.Back End\Project For Onion Architecture\AllameDehkhoda\AllameDehkhoda.Library\obj\Debug\net8.0\AllameDehkhoda.Domain.GeneratedMSBuildEditorConfig.editorconfig
+E:\amirmahdi\VSCode\.Back End\Project For Onion Architecture\AllameDehkhoda\AllameDehkhoda.Library\obj\Debug\net8.0\AllameDehkhoda.Domain.AssemblyInfoInputs.cache
+E:\amirmahdi\VSCode\.Back End\Project For Onion Architecture\AllameDehkhoda\AllameDehkhoda.Library\obj\Debug\net8.0\AllameDehkhoda.Domain.AssemblyInfo.cs
+E:\amirmahdi\VSCode\.Back End\Project For Onion Architecture\AllameDehkhoda\AllameDehkhoda.Library\obj\Debug\net8.0\AllameDehkhoda.Domain.csproj.CoreCompileInputs.cache
+E:\amirmahdi\VSCode\.Back End\Project For Onion Architecture\AllameDehkhoda\AllameDehkhoda.Library\obj\Debug\net8.0\AllameDehkhoda.Domain.dll
+E:\amirmahdi\VSCode\.Back End\Project For Onion Architecture\AllameDehkhoda\AllameDehkhoda.Library\obj\Debug\net8.0\refint\AllameDehkhoda.Domain.dll
+E:\amirmahdi\VSCode\.Back End\Project For Onion Architecture\AllameDehkhoda\AllameDehkhoda.Library\obj\Debug\net8.0\AllameDehkhoda.Domain.pdb
+E:\amirmahdi\VSCode\.Back End\Project For Onion Architecture\AllameDehkhoda\AllameDehkhoda.Library\obj\Debug\net8.0\ref\AllameDehkhoda.Domain.dll

@@ -1,0 +1,15 @@
+E:\amirmahdi\VSCode\.Back End\Project For Onion Architecture\AllameDehkhoda\AllameDehkhoda.Application\bin\Debug\net8.0\AllameDehkhoda.Application.deps.json
+E:\amirmahdi\VSCode\.Back End\Project For Onion Architecture\AllameDehkhoda\AllameDehkhoda.Application\bin\Debug\net8.0\AllameDehkhoda.Application.dll
+E:\amirmahdi\VSCode\.Back End\Project For Onion Architecture\AllameDehkhoda\AllameDehkhoda.Application\bin\Debug\net8.0\AllameDehkhoda.Application.pdb
+E:\amirmahdi\VSCode\.Back End\Project For Onion Architecture\AllameDehkhoda\AllameDehkhoda.Application\bin\Debug\net8.0\AllameDehkhoda.Domain.dll
+E:\amirmahdi\VSCode\.Back End\Project For Onion Architecture\AllameDehkhoda\AllameDehkhoda.Application\bin\Debug\net8.0\AllameDehkhoda.Domain.pdb
+E:\amirmahdi\VSCode\.Back End\Project For Onion Architecture\AllameDehkhoda\AllameDehkhoda.Application\obj\Debug\net8.0\AllameDehkhoda.Application.csproj.AssemblyReference.cache
+E:\amirmahdi\VSCode\.Back End\Project For Onion Architecture\AllameDehkhoda\AllameDehkhoda.Application\obj\Debug\net8.0\AllameDehkhoda.Application.GeneratedMSBuildEditorConfig.editorconfig
+E:\amirmahdi\VSCode\.Back End\Project For Onion Architecture\AllameDehkhoda\AllameDehkhoda.Application\obj\Debug\net8.0\AllameDehkhoda.Application.AssemblyInfoInputs.cache
+E:\amirmahdi\VSCode\.Back End\Project For Onion Architecture\AllameDehkhoda\AllameDehkhoda.Application\obj\Debug\net8.0\AllameDehkhoda.Application.AssemblyInfo.cs
+E:\amirmahdi\VSCode\.Back End\Project For Onion Architecture\AllameDehkhoda\AllameDehkhoda.Application\obj\Debug\net8.0\AllameDehkhoda.Application.csproj.CoreCompileInputs.cache
+E:\amirmahdi\VSCode\.Back End\Project For Onion Architecture\AllameDehkhoda\AllameDehkhoda.Application\obj\Debug\net8.0\AllameDe.869817E5.Up2Date
+E:\amirmahdi\VSCode\.Back End\Project For Onion Architecture\AllameDehkhoda\AllameDehkhoda.Application\obj\Debug\net8.0\AllameDehkhoda.Application.dll
+E:\amirmahdi\VSCode\.Back End\Project For Onion Architecture\AllameDehkhoda\AllameDehkhoda.Application\obj\Debug\net8.0\refint\AllameDehkhoda.Application.dll
+E:\amirmahdi\VSCode\.Back End\Project For Onion Architecture\AllameDehkhoda\AllameDehkhoda.Application\obj\Debug\net8.0\AllameDehkhoda.Application.pdb
+E:\amirmahdi\VSCode\.Back End\Project For Onion Architecture\AllameDehkhoda\AllameDehkhoda.Application\obj\Debug\net8.0\ref\AllameDehkhoda.Application.dll
