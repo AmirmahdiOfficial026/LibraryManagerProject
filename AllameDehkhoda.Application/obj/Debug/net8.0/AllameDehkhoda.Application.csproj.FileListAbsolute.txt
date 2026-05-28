@@ -13,3 +13,4 @@ E:\amirmahdi\VSCode\.Back End\Project For Onion Architecture\AllameDehkhoda\Alla
 E:\amirmahdi\VSCode\.Back End\Project For Onion Architecture\AllameDehkhoda\AllameDehkhoda.Application\obj\Debug\net8.0\refint\AllameDehkhoda.Application.dll
 E:\amirmahdi\VSCode\.Back End\Project For Onion Architecture\AllameDehkhoda\AllameDehkhoda.Application\obj\Debug\net8.0\AllameDehkhoda.Application.pdb
 E:\amirmahdi\VSCode\.Back End\Project For Onion Architecture\AllameDehkhoda\AllameDehkhoda.Application\obj\Debug\net8.0\ref\AllameDehkhoda.Application.dll
+E:\amirmahdi\VSCode\.Back End\Project For Onion Architecture\AllameDehkhoda\AllameDehkhoda.Application\obj\Debug\net8.0\AllameDehkhoda.Application.sourcelink.json

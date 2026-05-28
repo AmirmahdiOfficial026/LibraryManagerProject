@@ -1,0 +1,92 @@
+﻿@{
+    ViewData["Title"] = "Home Page";
+}
+@model HomeViewModel;
+
+
+<section id="BorrowToday">
+    <div class="container">
+        <div class="row">
+            <div id="TopTitleBorrowToday">
+                <h3>امانت های امروز</h3>
+            </div>
+            <div id="ItemsBorrowToday">
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <td>شناسه امانت</td>
+                            <td>کدشابک کتاب</td>
+                            <td>نام کتاب</td>
+                            <td>نام عضو</td>
+                            <td>شماره تماس</td>
+                            <td>تاریخ امانت</td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @if (Model.BorrowsInHomeViewModel.BorrowDTOs != null)
+                        {
+                            @foreach (var item in Model.BorrowsInHomeViewModel.BorrowDTOs)
+                            {
+                                <tr>
+                                    <td>@item.Id</td>
+                                    <td>@item.BookDTO.ISBN</td>
+                                    <td>@item.BookDTO.Title</td>
+                                    <td>@item.MemberDTO.Firstname @item.MemberDTO.Lastname</td>
+                                    <td>@item.MemberDTO.PhoneNumber</td>
+                                    <td>@item.BorrowDate.ToString("HH:mm:ss   yyyy:MM:dd")</td>
+                                </tr>
+                            }
+                        }
+                    </tbody>
+                </table>
+            </div>
+            <div id="ButtonBorrowToday">
+                <a asp-controller="BorrowService" asp-action="Index">مدیریت امانات</a>
+            </div>
+        </div>
+    </div>
+</section>
+<section id="PoupularBooks">
+    <div class="container">
+        <div class="row">
+            <div id="TopTitleBorrowToday">
+                <h3>محبوب ترین کتاب ها</h3>
+            </div>
+            <div id="ItemsBorrowToday">
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <td>شناسه کتاب</td>
+                            <td>کدشابک کتاب</td>
+                            <td>نام کتاب</td>
+                            <td>نام نویسنده</td>
+                            <td>تاریخ انتشار</td>
+                            <td>تعداد امانت</td>
+                            <td>تعداد</td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @if (Model.BorrowsInHomeViewModel.BookDTOs != null)
+                        {
+                            @foreach (var item in Model.BorrowsInHomeViewModel.BookDTOs)
+                            {
+                                <tr>
+                                    <td>@item.Id</td>
+                                    <td>@item.ISBN</td>
+                                    <td>@item.Title</td>
+                                    <td>@item.AutherName</td>
+                                    <td>@item.PublishYear</td>
+                                    <td>@item.BorrowCount</td>
+                                    <td>@item.AvialableCount از @item.TotalCount</td>
+                                </tr>
+                            }
+                        }
+                    </tbody>
+                </table>
+                <div id="ButtonBorrowToday">
+                    <a asp-controller="BookService" asp-action="Index">مدیریت کتاب</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

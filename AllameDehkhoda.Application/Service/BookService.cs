@@ -4,6 +4,8 @@ using AllameDehkhoda.Application.DTO;
 using AllameDehkhoda.Application.Interfaces;
 using AllameDehkhoda.Domain.Entities;
 using AllameDehkhoda.Domain.Interfacies;
+using System.Globalization;
+using System.Text.RegularExpressions;
 
 namespace AllameDehkhoda.Application.Service
 {
@@ -16,24 +18,45 @@ namespace AllameDehkhoda.Application.Service
             _bookRepository = bookRepository;
             _borrowRepository = borrowRepository;
         }
-        public async Task<ServiceResult> AddBookAsync(BookDTO bookDTO)
+        public async Task<ServiceResult> AddBookAsync(BookDTO bookDto)
         {
             try
             {
-                Book book = new Book()
+
+                Regex persianLettersComplete = new Regex(@"[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF\uFB50-\uFDFF\uFE70-\uFEFF]");
+                var IsAvailbe = await _bookRepository.GetBookByIsbnAsync(bookDto.ISBN);
+                if (IsAvailbe == null)
                 {
-                    Id = bookDTO.Id,
-                    Title = bookDTO.Title,
-                    ISBN = bookDTO.ISBN,
-                    AutherName = bookDTO.AutherName,
-                    TotalCount = bookDTO.TotalCount,
-                    AvailableCount = bookDTO.AvialableCount,
-                    IsDeleted = bookDTO.IsDeleted,
-                    PublishYear = bookDTO.PublishYear,
-                    CategoryId = bookDTO.CategoryId,
-                };
-                await _bookRepository.AddAsync(book);
-                return ServiceResult.Success(AppMessage.BookAdded);
+                    if (!Regex.IsMatch(bookDto.ISBN, @"^\d{5,}$"))
+                    {
+                        return ServiceResult.Failure(AppMessage.ISBNNotTrue);
+                    }
+                    else if (!persianLettersComplete.IsMatch(bookDto.Title))
+                    {
+                        return ServiceResult.Failure(AppMessage.TitleWasFarsi);
+                    }
+                    else if (!persianLettersComplete.IsMatch(bookDto.AutherName))
+                    {
+                        return ServiceResult.Failure(AppMessage.AutherWasFarsi);
+                    }
+                    else
+                    {
+                        Book book = new Book
+                        {
+                            ISBN = bookDto.ISBN,
+                            Title = bookDto.Title,
+                            AutherName = bookDto.AutherName,
+                            TotalCount = bookDto.TotalCount,
+                            AvailableCount = bookDto.AvialableCount,
+                            PublishYear = bookDto.PublishYear,
+                            IsDeleted = false,
+                            CategoryId = bookDto.CategoryId,
+                        };
+                        await _bookRepository.AddAsync(book);
+                        return ServiceResult.Success(AppMessage.BookAdded);
+                    }
+                }
+                return ServiceResult.Failure(AppMessage.ISBNIsAvaile);
             }
             catch
             {
@@ -70,11 +93,13 @@ namespace AllameDehkhoda.Application.Service
             List<Book> books;
             if (includeDeleted)
             {
-                books = await _bookRepository.FindAsync(b => b.IsDeleted);
+                books = await _bookRepository.GetAllBookReportAsync(null,null);
+                books = books.Where(b => b.IsDeleted).OrderBy(b=>b.Id).ToList();
             }
             else
             {
-                books = await _bookRepository.FindAsync(b => !b.IsDeleted);
+                books = await _bookRepository.GetAllBookReportAsync(null, null);
+                books = books.Where(b => !b.IsDeleted).OrderBy(b => b.Id).ToList();
             }
             return books.Select(b => new BookDTO
             {
@@ -83,16 +108,24 @@ namespace AllameDehkhoda.Application.Service
                 ISBN = b.ISBN,
                 AutherName = b.AutherName,
                 TotalCount = b.TotalCount,
-                AvialableCount = b.AvailableCount,
+                AvialableCount = b.TotalCount - b.Borrrows.Count(br => br.BookId == b.Id && !br.IsReturn),
                 IsDeleted = b.IsDeleted,
                 CategoryId = b.CategoryId,
+                Category = new CategoryDTO
+                {
+                    Id = b.CategoryId,
+                    Name = b.Category.Name,
+                    Description = b.Category.Description,
+                },
                 PublishYear = b.PublishYear,
+                BorrowCount = b.Borrrows.Count(br => br.BookId == b.Id)
             }).ToList();
         }
 
         public async Task<BookDTO> GetBookByIdAsync(int id)
         {
             Book book = await _bookRepository.GetByIdAsync(id);
+            var avialableCount = await _bookRepository.GetAvialableCountByIsbnAsync(book.ISBN);
             if (book == null)
                 return null;
             else
@@ -103,7 +136,7 @@ namespace AllameDehkhoda.Application.Service
                     Title = book.Title,
                     AutherName = book.AutherName,
                     TotalCount = book.TotalCount,
-                    AvialableCount = book.AvailableCount,
+                    AvialableCount = avialableCount,
                     IsDeleted = book.IsDeleted,
                     CategoryId = book.CategoryId,
                     PublishYear = book.PublishYear
@@ -125,7 +158,13 @@ namespace AllameDehkhoda.Application.Service
                 TotalCount = book.TotalCount,
                 PublishYear = book.PublishYear,
                 IsDeleted = book.IsDeleted,
+                Category = new CategoryDTO
+                {
+                    Id = book.CategoryId,
+                    Name = book.Category.Name
+                },
                 CategoryId = book.CategoryId,
+                Status = book.IsDeleted ? "حذف شده" : "موجود",
             };
         }
 
@@ -172,7 +211,7 @@ namespace AllameDehkhoda.Application.Service
         {
             try
             {
-                Book book = await _bookRepository.GetByIdAsync(bookDTO.Id);
+                Book book = await _bookRepository.GetBookByIsbnAsync(bookDTO.ISBN);
                 if (book == null)
                     return ServiceResult.Failure(AppMessage.BookNotFound);
                 else

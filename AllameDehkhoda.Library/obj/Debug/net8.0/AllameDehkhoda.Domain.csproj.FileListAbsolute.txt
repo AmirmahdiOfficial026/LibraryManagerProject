@@ -9,3 +9,4 @@ E:\amirmahdi\VSCode\.Back End\Project For Onion Architecture\AllameDehkhoda\Alla
 E:\amirmahdi\VSCode\.Back End\Project For Onion Architecture\AllameDehkhoda\AllameDehkhoda.Library\obj\Debug\net8.0\refint\AllameDehkhoda.Domain.dll
 E:\amirmahdi\VSCode\.Back End\Project For Onion Architecture\AllameDehkhoda\AllameDehkhoda.Library\obj\Debug\net8.0\AllameDehkhoda.Domain.pdb
 E:\amirmahdi\VSCode\.Back End\Project For Onion Architecture\AllameDehkhoda\AllameDehkhoda.Library\obj\Debug\net8.0\ref\AllameDehkhoda.Domain.dll
+E:\amirmahdi\VSCode\.Back End\Project For Onion Architecture\AllameDehkhoda\AllameDehkhoda.Library\obj\Debug\net8.0\AllameDehkhoda.Domain.sourcelink.json

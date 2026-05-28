@@ -48,7 +48,7 @@ namespace AllameDehkhoda.Presentation
             numPublishYear.Value = 2000;
             numTotalCount.Value = 1;
             txtTitle.Focus();
-            cmbCategory.SelectedIndex = 0;
+            //cmbCategory.SelectedIndex = 0;
             dgvBooks.ClearSelection();
         }
         private async Task LoadCategory()

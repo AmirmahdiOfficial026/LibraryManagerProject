@@ -7,10 +7,10 @@ namespace AllameDehkhoda.Infrastructure.Data
     {
         public AppDbContext CreateDbContext(string[] args)
         {
-            var optionbuilder = new DbContextOptionsBuilder<AppDbContext>();
-            optionbuilder.UseSqlServer("Server=.;Initial Catalog=AllameDhkhodaDB;Integrated Security=True;" +
-                "Trust Server Certificate=True;");
-            return new AppDbContext(optionbuilder.Options);
+            var optionBuilder = new DbContextOptionsBuilder<AppDbContext>();
+            optionBuilder.UseSqlServer("Server=.;Initial Catalog=AllameDehKhodaDB;" +
+                "Integrated Security=True;Trust Server Certificate=True");
+            return new AppDbContext(optionBuilder.Options);
         }
     }
 }

@@ -1,0 +1,452 @@
+﻿@model BookServiceViewModel;
+@{
+    ViewData["Title"] = "BookManager";
+}
+@section Head {
+    <link rel="stylesheet" href="~/css/BookService.css" asp-append-version="true" />
+}
+@section Scripts {
+    <script src="~/js/BookValidation.js"></script>
+}
+
+<main>
+    <section id="AddBook">
+        <div class="container">
+            <div class="card">
+                <div class="card-header">
+                    <h3>فرم افزودن کتاب</h3>
+                </div>
+                <div class="card-body">
+                    <form asp-controller="BookService" asp-action="AddBook">
+                        <div class="row">
+                            <div class="col-12 col-md-6 my-3">
+                                <div class="form-group row">
+                                    <div class="col-3">
+                                        <label for="isbn" class="form-label">کدشابک :</label>
+                                    </div>
+                                    <div class="col-9">
+                                        <input type="number" id="isbn" name="isbn" class="form-control" min="10240" required>
+                                        <span></span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-12 col-md-6 my-3">
+                                <div class="form-group row">
+                                    <div class="col-3">
+                                        <label for="title" class="form-label">نام کتاب :</label>
+                                    </div>
+                                    <div class="col-9">
+                                        <input type="text" id="title" name="title" class="form-control" required>
+                                        <span></span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-12 col-md-6 my-3">
+                                <div class="form-group row">
+                                    <div class="col-3">
+                                        <label for="authername" class="form-label">نام نویسنده :</label>
+                                    </div>
+                                    <div class="col-9">
+                                        <input type="text" id="authername" name="authername" class="form-control" required>
+                                        <span></span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-12 col-md-6 my-3">
+                                <div class="form-group row">
+                                    <div class="col-3">
+                                        <label for="count" class="form-label">تعداد :</label>
+                                    </div>
+                                    <div class="col-9">
+                                        <input type="number" id="count" name="count" min="1" class="form-control" required>
+                                        <span></span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-12 col-md-6 my-3">
+                                <div class="form-group row">
+                                    <div class="col-3">
+                                        <label for="publishyear" class="form-label">سال انتشار :</label>
+                                    </div>
+                                    <div class="col-9">
+                                        <input type="number" id="publishyear" name="publishyear" min="1800" class="form-control" required>
+                                        <span></span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-12 col-md-6 my-3">
+                                <div class="form-group row">
+                                    <div class="col-3">
+                                        <label for="categoryid" class="form-label">دسته بندی :</label>
+                                    </div>
+                                    <div class="col-9">
+                                        <select name="categoryid" id="category" class="form-control" required>
+                                            <option selected>انتخاب کنید</option>
+                                            @foreach (var item in Model.EditBookViewModel.CategoryDtos)
+                                            {
+                                                <option value="@item.Id">@item.Name</option>
+                                            }
+                                        </select>
+                                        <span></span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-12">
+                                <button type="submit" class="btn btn-success">افزودن</button>
+                                <button type="reset" class="btn btn-secondary">پاک کردن</button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section id="EditBook">
+        <div class="container">
+            <div class="card">
+                <div class="card-header">
+                    <h3>فرم بروزرسانی کتاب</h3>
+                </div>
+                <div class="card-body">
+                    <form asp-controller="BookService" asp-action="EditSerachBox">
+                        <div class="row">
+                            <div class="col-12 col-lg-6 row">
+                                <div class="col-3">
+                                    <button type="submit" class="btn btn-primary w-100">جستجو</button>
+                                </div>
+                                <div class="col-9">
+                                    <input type="number" min="10240" class="form-control" name="isbnSearch" id="isbnSearch" required placeholder="کد شابک">
+                                    <span></span>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+                @if (Model.EditBookViewModel.BookDto != null)
+                {
+                    <div class="card-footer">
+                        <form asp-controller="BookService" asp-action="EditBook">
+                            <div class="row">
+                                <div class="col-12 col-lg-6 row my-3">
+                                    <div class="col-3">
+                                        <label for="isbnEdit">کدشابک :</label>
+                                    </div>
+                                    <div class="col-9">
+                                        <input type="number" name="isbnEdit" id="isbnEdit" class="form-control"
+                                               value="@Model.EditBookViewModel.BookDto.ISBN" readonly required>
+                                        <span></span>
+                                    </div>
+                                </div>
+                                <div class="col-12 col-lg-6 row my-3">
+                                    <div class="col-3">
+                                        <label for="titleEdit">نام کتاب :</label>
+                                    </div>
+                                    <div class="col-9">
+                                        <input type="text" name="titleEdit" id="titleEdit" class="form-control"
+                                               value="@Model.EditBookViewModel.BookDto.Title" required>
+                                        <span></span>
+                                    </div>
+                                </div>
+                                <div class="col-12 col-lg-6 row my-3">
+                                    <div class="col-3">
+                                        <label for="authernameEdit">نام نویسنده :</label>
+                                    </div>
+                                    <div class="col-9">
+                                        <input type="text" name="authernameEdit" id="authernameEdit" class="form-control"
+                                               value="@Model.EditBookViewModel.BookDto.AutherName" required>
+                                        <span></span>
+                                    </div>
+                                </div>
+                                <div class="col-12 col-lg-6 row my-3">
+                                    <div class="col-3">
+                                        <label for="countEdit">تعداد :</label>
+                                    </div>
+                                    <div class="col-9">
+                                        <input type="number" name="countEdit" id="countEdit" class="form-control"
+                                               value="@Model.EditBookViewModel.BookDto.TotalCount" required>
+                                        <span></span>
+                                    </div>
+                                </div>
+                                <div class="col-12 col-lg-6 row my-3">
+                                    <div class="col-3">
+                                        <label for="publishyearEdit">سال انتشار :</label>
+                                    </div>
+                                    <div class="col-9">
+                                        <input type="text" name="publishyearEdit" id="publishyearEdit" class="form-control"
+                                               value="@Model.EditBookViewModel.BookDto.PublishYear" required>
+                                        <span></span>
+                                    </div>
+                                </div>
+                                <div class="col-12 col-lg-6 row my-3">
+                                    <div class="col-3">
+                                        <label for="categoryEdit">موضوع :</label>
+                                    </div>
+                                    <div class="col-9">
+                                        <select name="CategoryId" class="form-control">
+                                            @foreach (var item in Model.EditBookViewModel.CategoryDtos)
+                                            {
+                                                if (item.Id == Model.EditBookViewModel.BookDto.CategoryId)
+                                                {
+                                                    <option value="@item.Id" selected>@item.Name</option>
+                                                }
+                                                else
+                                                {
+                                                    <option value="@item.Id">@item.Name</option>
+                                                }
+                                            }
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="col-12">
+                                    <button type="submit" class="btn btn-warning">بروزرسانی کتاب</button>
+                                    <button type="reset" class="btn btn-secondary">پاک کردن</button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                }
+                else
+                {
+                    <div class="card-footer">
+                        <div class="alert alert-primary">
+                            <h3>برای بروزرسانی لطفا کدشابک کتاب را در فیلد بالایی بنویسید</h3>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+    </section>
+    <section id="RemoveBook">
+        <div class="container">
+            <div class="card">
+                <div class="card-header">
+                    <h3>فرم حذف یا بازیابی کتاب</h3>
+                </div>
+                <div class="card-body">
+                    <form asp-controller="BookService" asp-action="RemoveSerachBox">
+                        <div class="row">
+                            <div class="col-12 col-lg-6 row">
+                                <div class="col-3">
+                                    <button type="submit" class="btn btn-primary w-100">جستجو</button>
+                                </div>
+                                <div class="col-9">
+                                    <input type="number" class="form-control" min="10240" name="isbnSearchDeleted" id="isbnDelete" required placeholder="کد شابک">
+                                    <span></span>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+                <div class="card-footer">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <td>شناسه</td>
+                                <td>کدشابک</td>
+                                <td>نام کتاب</td>
+                                <td>نام نویسنده</td>
+                                <td>وضعیت</td>
+                                <td>عملیات</td>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @if (Model?.RemoveBookViewModel.BookDto != null)
+                            {
+                                <tr>
+                                    <td>@Model.RemoveBookViewModel.BookDto.Id</td>
+                                    <td>@Model.RemoveBookViewModel.BookDto.ISBN</td>
+                                    <td>@Model.RemoveBookViewModel.BookDto.Title</td>
+                                    <td>@Model.RemoveBookViewModel.BookDto.AutherName</td>
+                                    <td>@Model.RemoveBookViewModel.BookDto.Status</td>
+                                    <td>
+                                        @if (Model.RemoveBookViewModel.BookDto.Status != "حذف شده")
+                                        {
+                                            <a class="btn btn-danger"
+                                               asp-controller="BookService"
+                                               asp-action="RemoveBook"
+                                               asp-route-isbnRemove="@Model.RemoveBookViewModel.BookDto.ISBN"
+                                               onclick="return confirm('آیا از حذف کتاب اطمینان دارید؟')">
+                                                <img src="~/Img/deleteforever.png" alt="deletebook" />
+                                            </a>
+                                        }
+                                        else
+                                        {
+                                            <a class="btn btn-success"
+                                               asp-controller="BookService"
+                                               asp-action="RestoreBook"
+                                               asp-route-isbnRestore="@Model.RemoveBookViewModel.BookDto.ISBN"
+                                               onclick="return confirm('آیا از بازیابی کتاب اطمینان دارید؟')">
+                                                <img src="~/Img/autorenew.png" alt="restorebook" />
+                                            </a>
+                                        }
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section id="ListBooks">
+        <div class="container">
+            <div class="card">
+                <div class="card-header">
+                    <h3>لیست کتابها</h3>
+                </div>
+                <div class="card-body">
+                    <form asp-controller="BookService" asp-action="FilterBooks" class="row">
+                        <div class="col-12 col-md-6 row my-3">
+                            <div class="col-3">
+                                <label for="StatusFilter">وضعیت : </label>
+                            </div>
+                            <div class="col-9">
+                                <select name="statusValue" id="statusValue" class="form-control">
+                                    @if (Model.BookFilterViewModel.StatusValue == 1)
+                                    {
+                                        <option value="1" selected>همه</option>
+                                        <option value="2">حذف شده</option>
+                                        <option value="3">موجود</option>
+
+                                    }
+                                    else if (Model.BookFilterViewModel.StatusValue == 2)
+                                    {
+                                        <option value="1">همه</option>
+                                        <option value="2" selected>حذف شده</option>
+                                        <option value="3">موجود</option>
+                                    }
+                                    else
+                                    {
+                                        <option value="1">همه</option>
+                                        <option value="2">حذف شده</option>
+                                        <option value="3" selected>موجود</option>
+                                    }
+                                </select>
+                            </div>
+                        </div>
+                        <div class="col-12 col-md-6 row my-3">
+                            <div class="col-3">
+                                <label for="categoryValue">موضوع : </label>
+                            </div>
+                            <div class="col-9">
+                                <select name="categoryValue" id="categoryValue" class="form-control">
+                                    @if (Model.BookFilterViewModel.CategoryValue == 0)
+                                    {
+                                        <option value="0" selected>همه</option>
+                                    }
+                                    else
+                                    {
+                                        <option value="@Model.BookFilterViewModel.CategoryValue" selected>@Model.BookFilterViewModel.CategoryName</option>
+                                    }
+                                    <option value="0">همه</option>
+                                    @foreach (var item in Model.BookFilterViewModel.CategorieDtos)
+                                    {
+                                        <option value="@item.Id">@item.Name</option>
+                                    }
+                                </select>
+                            </div>
+                        </div>
+                        <div class="col-12 my-3 text-center">
+                            <button type="submit" class="btn btn-primary btn-lg">جستجو</button>
+                            <button type="reset" class="btn btn-secondary btn-lg">پاک کردن</button>
+                        </div>
+                    </form>
+                </div>
+                <div class="card-footer">
+                    <div id="BooksTable">
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <td>شناسه</td>
+                                    <td>کد شابک</td>
+                                    <td>نام کتاب</td>
+                                    <td>نام نویسنده</td>
+                                    <td>تعداد کل</td>
+                                    <td>تعداد موجود</td>
+                                    <td>سال انتشار</td>
+                                    <td>موضوع</td>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @if (Model.BookFilterViewModel.BookDtos != null)
+                                {
+                                    @foreach (var item in Model.BookFilterViewModel.BookDtos)
+                                    {
+                                        <tr>
+                                            <td>@item.Id</td>
+                                            <td>@item.ISBN</td>
+                                            <td>@item.Title</td>
+                                            <td>@item.AutherName</td>
+                                            <td>@item.TotalCount</td>
+                                            <td>@item.AvialableCount</td>
+                                            <td>@item.PublishYear</td>
+                                            <td>@item.Category.Name</td>
+                                        </tr>
+                                    }
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section id="SearchBook">
+        <div class="container">
+            <div class="card">
+                <div class="card-header">
+                    <h3>جتسجوی کتاب با کدشابک</h3>
+                </div>
+                <div class="card-body">
+                    <form asp-controller="BookService" asp-action="ShowInfoByIsbn">
+                        <div class="row">
+                            <div class="col-12 col-lg-6 row">
+                                <div class="col-3">
+                                    <button type="submit" class="btn btn-primary w-100">جستجو</button>
+                                </div>
+                                <div class="col-9">
+                                    <input type="number" class="form-control" name="isbnSearchBook" id="isbnSearchBook" required
+                                           placeholder="کد شابک">
+                                    <span></span>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+                <div class="card-footer">
+                    <div id="BooksTable">
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <td>شناسه</td>
+                                    <td>کدشابک</td>
+                                    <td>نام کتاب</td>
+                                    <td>نام نویسنده</td>
+                                    <td>سال انتشار</td>
+                                    <td>تعداد کل</td>
+                                    <td>تعداد موجود</td>
+                                    <td>موضوع</td>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @if (Model.BookInfoViewModel.BookDTO != null)
+                                {
+                                    <tr>
+                                        <td>@Model.BookInfoViewModel.BookDTO.Id</td>
+                                        <td>@Model.BookInfoViewModel.BookDTO.ISBN</td>
+                                        <td>@Model.BookInfoViewModel.BookDTO.Title</td>
+                                        <td>@Model.BookInfoViewModel.BookDTO.AutherName</td>
+                                        <td>@Model.BookInfoViewModel.BookDTO.PublishYear</td>
+                                        <td>@Model.BookInfoViewModel.BookDTO.TotalCount</td>
+                                        <td>@Model.BookInfoViewModel.BookDTO.AvialableCount</td>
+                                        <td>@Model.BookInfoViewModel.CategoryName</td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>

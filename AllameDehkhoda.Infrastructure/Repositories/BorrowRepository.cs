@@ -50,5 +50,21 @@ namespace AllameDehkhoda.Infrastructure.Repositories
             return await query.OrderByDescending(br => br.BorrowDate).ToListAsync();
 
         }
+
+        public async Task<bool> HasActiveBorrowAsync(int bookid, int memberid)
+        {
+            using var context = await _contextFactory.CreateDbContextAsync();
+            Borrow borrowActive = await context.Borrows
+                .FirstOrDefaultAsync(br => br.BookId == bookid && br.MemberId == memberid&& !br.IsReturn);
+            if (borrowActive == null)
+                return false;
+            return true;
+        }
+        public async Task<List<Borrow>> GetAllBorrowWithMemberAndBook()
+        {
+            using var context = await _contextFactory.CreateDbContextAsync();
+            return await context.Borrows.Include(br => br.Member).Include(br => br.Book).AsNoTracking().ToListAsync();
+        }
+
     }
 }

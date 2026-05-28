@@ -1,0 +1,314 @@
+﻿@{
+    ViewData["Title"] = "BorrowManager";
+}
+@section Head {
+    <link rel="stylesheet" href="~/css/BorrowService.css" asp-append-version="true" />
+}
+@section Scripts {
+    <script src="~/js/BorrowValidation.js"></script>
+}
+@model BorrowServiceViewModel;
+
+
+<section id="addBorrow">
+    <div class="container">
+        <div class="card">
+            <div class="card-header">
+                <h3>فرم افزودن امانت</h3>
+            </div>
+            <div class="card-body">
+                <form asp-controller="BorrowService" asp-action="SearchInfoBookAndMember">
+                    <div class="row">
+                        <div class="col-12 col-md-6 row my-3 my-md-0">
+                            <div class="col-3">
+                                <label for="isbnSearchAdd">کدشابک کتاب:</label>
+                            </div>
+                            <div class="col-9">
+                                <input type="number" min="10240" class="form-control" name="isbnSearchAdd" id="isbnSeachAddedBorrow" required
+                                       autocorrect="off">
+                                <span></span>
+                            </div>
+                        </div>
+                        <div class="col-12 col-md-6 row my-3 my-md-0">
+                            <div class="col-3">
+                                <label for="ssnSearchAdd">کدملی عضو:</label>
+                            </div>
+                            <div class="col-9">
+                                <input type="text" min="10240" class="form-control" name="ssnSearchAdd" id="ssnSeachAddedBorrow" required
+                                       autocorrect="off">
+                                <span></span>
+                            </div>
+                        </div>
+                        <div class="col-12 text-center my-3">
+                            <button type="submit" class="btn btn-primary">جستجو</button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="card-footer">
+                <form asp-controller="BorrowService" asp-action="AddBorrow">
+                    <div class="row">
+                        @if (Model.AddBorrowViewModel.BookDTO != null && Model.AddBorrowViewModel.MemberDTO != null)
+                        {
+                            <div class="col-12 col-md-6 row my-3">
+                                <div class="col-3">
+                                    <label for="bookIdAddBorrow">شناسه کتاب:</label>
+                                </div>
+                                <div class="col-9">
+                                    <input type="text" class="form-control" name="bookIdAddBorrow" id="bookIdAddBorrow" readonly
+                                           autocorrect="off" value="@Model.AddBorrowViewModel.BookDTO.Id">
+                                </div>
+                            </div>
+                            <div class="col-12 col-md-6 row my-3">
+                                <div class="col-3">
+                                    <label for="memberIdAddBorrow">شناسه عضو:</label>
+                                </div>
+                                <div class="col-9">
+                                    <input type="text" class="form-control" name="memberIdAddBorrow" id="memberIdAddBorrow" readonly
+                                           autocorrect="off" value="@Model.AddBorrowViewModel.MemberDTO.Id">
+                                </div>
+                            </div>
+                            <div class="col-12 col-md-6 row my-3">
+                                <div class="col-3">
+                                    <label for="AddBorrowBookTitle">نام کتاب:</label>
+                                </div>
+                                <div class="col-9">
+                                    <div class="form-control" id="AddBorrowBookTitle" readonly
+                                         autocorrect="off">
+                                        @Model.AddBorrowViewModel.BookDTO.Title
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-12 col-md-6 row my-3">
+                                <div class="col-3">
+                                    <label for="AddBorrowMemberSsn">کدملی عضو:</label>
+                                </div>
+                                <div class="col-9">
+                                    <div class="form-control" id="AddBorrowMemberSsn" readonly
+                                         autocorrect="off">
+                                        @Model.AddBorrowViewModel.MemberDTO.SSN
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-12 col-md-6 row my-3">
+                                <div class="col-3">
+                                    <label for="AddBorrowAvailbleCountBook">تعداد موجود از کل:</label>
+                                </div>
+                                <div class="col-9">
+                                    <div class="form-control" id="AddBorrowAvailbleCountBook" readonly autocorrect="off">
+                                        @Model.AddBorrowViewModel.BookDTO.AvialableCount از @Model.AddBorrowViewModel.BookDTO.TotalCount
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-12 col-md-6 row my-3">
+                                <div class="col-3">
+                                    <label for="AddBorrowMemberName">نام عضو:</label>
+                                </div>
+                                <div class="col-9">
+                                    <div class="form-control" id="AddBorrowMemberName" readonly autocorrect="off">
+                                        @Model.AddBorrowViewModel.MemberDTO.Firstname @Model.AddBorrowViewModel.MemberDTO.Lastname
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-12 my-3" id="topBorrowFilds">
+                                <div></div>
+                            </div>
+                            <div class="col-12 col-md-6 row my-3 my-md-0">
+                                <div class="col-3">
+                                    <label for="BorrowDateAdded">تاریخ امانت:</label>
+                                </div>
+                                <div class="col-9">
+                                    <input type="datetime-local" class="form-control" name="BorrowDateAdded" id="BorrowDateAdded" required
+                                           autocorrect="off" value="@DateTime.Now.ToString("yyyy-MM-ddTHH:mm:ss")" readonly>
+                                </div>
+                            </div>
+                            <div class="col-12 col-md-6 row my-3 my-md-0">
+                                <div class="col-3">
+                                    <label for="">تاریخ بازگشت:</label>
+                                </div>
+                                <div class="col-9">
+                                    <input type="datetime-local" class="form-control" name="" id="" readonly
+                                           autocorrect="off" value="@DateTime.Now.AddDays(14).ToString("yyyy-MM-ddTHH:mm:ss")">
+                                </div>
+                            </div>
+                            <div class="col-12 text-center my-3">
+                                <button type="submit" class="btn btn-success">افزودن</button>
+                            </div>
+                        }
+                        else
+                        {
+                            <div class="alert alert-primary">
+                                <h3>لطفا برای ثبت امانت کدملی و کدشابک را وارد کنید</h3>
+                            </div>
+                        }
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+<section id="ReturnBorrow">
+    <div class="container">
+        <div class="card">
+            <div class="card-header">
+                <h3>فرم بازگشت امانت</h3>
+            </div>
+            <div class="card-body">
+                <form asp-controller="BorrowService" asp-action="SearchBorrowInfoFromReturn">
+                    <div class="row">
+                        <div class="col-12 col-md-6 my-3 my-md-0 row">
+                            <div class="col-3">
+                                <label for="BorrowIdReturned">شناسه امانت:</label>
+                            </div>
+                            <div class="col-9">
+                                <input type="number" min="1" name="BorrowIdReturned" id="BorrowIdReturned" class="form-control" required
+                                       autocorrect="off">
+                            </div>
+                        </div>
+                        <div class="col-12 text-center">
+                            <button type="submit" class="btn btn-primary">جستجو</button>
+                            <button type="reset" class="btn btn-secondary">پاک کردن</button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="card-footer">
+                <div id="TableReturn">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <td>شناسه</td>
+                                <td>کدملی عضو</td>
+                                <td>نام عضو</td>
+                                <td>کدشابک کتاب</td>
+                                <td>نام کتاب</td>
+                                <td>تاریخ امانت</td>
+                                <td>تاریخ بازگشت</td>
+                                <td>وضعیت</td>
+                                <td>عملیات</td>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @if (Model.ReturnBorrowViewModel.BookDTO != null && Model.ReturnBorrowViewModel.MemberDTO != null &&
+                                                        Model.ReturnBorrowViewModel.BorrowDTO != null)
+                            {
+                                <tr>
+                                    <td>@Model.ReturnBorrowViewModel.BorrowDTO.Id</td>
+                                    <td>@Model.ReturnBorrowViewModel.MemberDTO.SSN</td>
+                                    <td>@Model.ReturnBorrowViewModel.MemberDTO.Firstname @Model.ReturnBorrowViewModel.MemberDTO.Lastname</td>
+                                    <td>@Model.ReturnBorrowViewModel.BookDTO.ISBN</td>
+                                    <td>@Model.ReturnBorrowViewModel.BookDTO.Title</td>
+                                    <td>@Model.ReturnBorrowViewModel.BorrowDTO.BorrowDate.ToString("HH:mm:ss   yyyy/MM/dd")</td>
+                                    <td>@Model.ReturnBorrowViewModel.BorrowDTO.DouDate.ToString("HH:mm:ss   yyyy/MM/dd")</td>
+                                    <td>@Model.ReturnBorrowViewModel.BorrowDTO.Status</td>
+                                    <td>
+                                        <a class="btn btn-primary"
+                                           asp-controller="BorrowService"
+                                           asp-action="ReturnBorrow"
+                                           asp-route-borrowIdFromRemove="@Model.ReturnBorrowViewModel.BorrowDTO.Id"
+                                           onclick="return confirm('آیا از بازگشت امانت اطمینان دارید؟')">
+                                            <img src="~/Img/checkbox.png" alt="deletebook" />
+                                        </a>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<section id="ListBorrows">
+    <div class="container">
+        <div class="card">
+            <div class="card-header">
+                <h3>فرم بازگشت امانت</h3>
+            </div>
+            <div class="card-body">
+                <form asp-controller="BorrowService" asp-action="FilterBorrows">
+                    <div class="row">
+                        <div class="col-12 col-md-6 my-3 my-md-0 row">
+                            <div class="col-3">
+                                <label for="statusValue">وضعیت</label>
+                            </div>
+                            <div class="col-9">
+                                <select name="statusValue" id="" class="form-control">
+                                    @if (Model.BorrowsViewModel.StatusValue == 1)
+                                    {
+                                        <option value="1" selected>همه</option>
+                                        <option value="2">بازگشت داده شده</option>
+                                        <option value="3">در امانت</option>
+                                        <option value="4">موعد گذشته</option>
+                                    }
+                                    else if (Model.BorrowsViewModel.StatusValue == 2)
+                                    {
+                                        <option value="1">همه</option>
+                                        <option value="2" selected>بازگشت داده شده</option>
+                                        <option value="3">در امانت</option>
+                                        <option value="4">موعد گذشته</option>
+                                    }
+                                    else if (Model.BorrowsViewModel.StatusValue == 3)
+                                    {
+                                        <option value="1">همه</option>
+                                        <option value="2">بازگشت داده شده</option>
+                                        <option value="3" selected>در امانت</option>
+                                        <option value="4">موعد گذشته</option>
+                                    }
+                                    else
+                                    {
+                                        <option value="1">همه</option>
+                                        <option value="2">بازگشت داده شده</option>
+                                        <option value="3">در امانت</option>
+                                        <option value="4" selected>موعد گذشته</option>
+                                    }
+                                </select>
+                                <span></span>
+                            </div>
+                        </div>
+                        <div class="col-12 text-center">
+                            <button type="submit" class="btn btn-primary">جستجو</button>
+                            <button type="reset" class="btn btn-secondary">پاک کردن</button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="card-footer">
+                <div id="TableReturn">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <td>شناسه</td>
+                                <td>کدملی عضو</td>
+                                <td>نام عضو</td>
+                                <td>کدشابک کتاب</td>
+                                <td>نام کتاب</td>
+                                <td>تاریخ امانت</td>
+                                <td>تاریخ بازگشت</td>
+                                <td>وضعیت</td>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @if (Model.BorrowsViewModel.BorrowsDTO != null)
+                            {
+                                @foreach (var item in Model.BorrowsViewModel.BorrowsDTO)
+                                {
+                                    <tr>
+                                        <td>@item.Id</td>
+                                        <td>@item.MemberDTO.SSN</td>
+                                        <td>@item.MemberDTO.Firstname @item.MemberDTO.Lastname</td>
+                                        <td>@item.BookDTO.ISBN</td>
+                                        <td>@item.BookDTO.Title</td>
+                                        <td>@item.BorrowDate</td>
+                                        <td>@item.ReturnDate</td>
+                                        <td>@item.Status</td>
+                                    </tr>
+                                }
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

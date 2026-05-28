@@ -13,8 +13,8 @@ namespace AllameDehkhoda.Infrastructure.Data
         public DbSet<Borrow> Borrows { get; set; }
         protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
         {
-            optionsBuilder.UseSqlServer("Server=.;Initial Catalog=AllameDhkhodaDB;Integrated Security=True;" +
-                "Trust Server Certificate=True;");
+            optionsBuilder.UseSqlServer("Server=.;Initial Catalog=AllameDehKhodaDB;" +
+                "Integrated Security=True;Trust Server Certificate=True");
         }
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {

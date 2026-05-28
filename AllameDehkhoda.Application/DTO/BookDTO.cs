@@ -11,7 +11,10 @@ namespace AllameDehkhoda.Application.DTO
         public int AvialableCount { get; set; }
         public int PublishYear { get; set; }
         public bool IsDeleted { get; set; }
+        public string Status { get; set; }
         public int CategoryId { get; set; }
+        public CategoryDTO Category { get; set; }
+        public int BorrowCount { get; set; }
     }
 }
 

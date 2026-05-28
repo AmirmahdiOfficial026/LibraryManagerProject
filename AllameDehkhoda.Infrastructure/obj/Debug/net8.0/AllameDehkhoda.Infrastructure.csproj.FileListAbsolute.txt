@@ -17,3 +17,4 @@ E:\amirmahdi\VSCode\.Back End\Project For Onion Architecture\AllameDehkhoda\Alla
 E:\amirmahdi\VSCode\.Back End\Project For Onion Architecture\AllameDehkhoda\AllameDehkhoda.Infrastructure\obj\Debug\net8.0\AllameDehkhoda.Infrastructure.pdb
 E:\amirmahdi\VSCode\.Back End\Project For Onion Architecture\AllameDehkhoda\AllameDehkhoda.Infrastructure\obj\Debug\net8.0\AllameDehkhoda.Infrastructure.genruntimeconfig.cache
 E:\amirmahdi\VSCode\.Back End\Project For Onion Architecture\AllameDehkhoda\AllameDehkhoda.Infrastructure\obj\Debug\net8.0\ref\AllameDehkhoda.Infrastructure.dll
+E:\amirmahdi\VSCode\.Back End\Project For Onion Architecture\AllameDehkhoda\AllameDehkhoda.Infrastructure\obj\Debug\net8.0\AllameDehkhoda.Infrastructure.sourcelink.json

@@ -17,14 +17,14 @@ namespace AllameDehkhoda.Infrastructure.Repositories
         public async Task<List<Book>> GetAllBookReportAsync(string? isbn, string? title)
         {
             using var context = await _contextFactory.CreateDbContextAsync();
-            var query = context.Books.Include(b => b.Borrrows).Where(b => !b.IsDeleted).AsQueryable();
+            var query = context.Books.Include(b => b.Borrrows).Include(b=>b.Category).AsNoTracking()
+                .Where(b => !b.IsDeleted).AsQueryable();
             if (!string.IsNullOrWhiteSpace(isbn))
                 query = query.Where(b => b.ISBN == isbn);
             if (!string.IsNullOrWhiteSpace(title))
                 query = query.Where(b => b.Title.Contains(title));
             return query.OrderByDescending(b => b.Title).ToList();
         }
-
         public async Task<int> GetAvialableCountByIsbnAsync(string isbn)
         {
             using var context = await _contextFactory.CreateDbContextAsync();
@@ -37,7 +37,8 @@ namespace AllameDehkhoda.Infrastructure.Repositories
         public async Task<Book> GetBookByIsbnAsync(string isbn)
         {
             using var context = await _contextFactory.CreateDbContextAsync();
-            return await context.Books.SingleOrDefaultAsync(b => b.ISBN == isbn && !b.IsDeleted);
+            return await context.Books.Include(b=>b.Category)
+                .AsNoTracking().SingleOrDefaultAsync(b => b.ISBN == isbn);
         }
     }
 }

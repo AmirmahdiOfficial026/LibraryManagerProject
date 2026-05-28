@@ -1,0 +1,295 @@
+.container {
+    padding: 0 !important;
+}
+/* BookAdded */
+#AddBook {
+    background-color: #F9FAFB;
+}
+
+    #AddBook .card-header {
+        background-color: #F3E8FF;
+        text-align: center;
+        border-bottom: 2px solid #E9D8FD;
+    }
+
+        #AddBook .card-header h3 {
+            color: #2D1B4E;
+            font-size: 32px;
+        }
+
+    #AddBook .card-body label {
+        font-size: 20px;
+    }
+
+    #AddBook .card-body input {
+        font-family: 'Garamond','B Nazanin';
+        font-size: 18px;
+    }
+
+    #AddBook .card-body span {
+        float: right;
+        padding-right: 10px;
+        color: #EF4444;
+        font-size: 18px;
+    }
+
+    #AddBook .card-body button {
+        width: 100px;
+        margin: 15px auto;
+    }
+/* BookEdit */
+#EditBook {
+    background-color: #F9FAFB;
+    margin-top: 20px;
+}
+
+    #EditBook .card-header {
+        background-color: #F3E8FF;
+        text-align: center;
+        border-bottom: 2px solid #E9D8FD;
+    }
+
+        #EditBook .card-header h3 {
+            color: #2D1B4E;
+            font-size: 32px;
+        }
+
+    #EditBook .card-footer label {
+        font-size: 20px;
+    }
+
+    #EditBook input {
+        font-family: 'Garamond','B Nazanin';
+        font-size: 18px;
+    }
+
+    #EditBook span {
+        float: right;
+        padding-right: 10px;
+        color: #EF4444;
+        font-size: 18px;
+    }
+
+    #EditBook .card-footer button {
+        width: 120px;
+    }
+/*  Remove Book  */
+#RemoveBook {
+    background-color: #F9FAFB;
+    margin-top: 20px;
+}
+
+    #RemoveBook .card-header {
+        background-color: #F3E8FF;
+        text-align: center;
+        border-bottom: 2px solid #E9D8FD;
+    }
+
+        #RemoveBook .card-header h3 {
+            color: #2D1B4E;
+            font-size: 32px;
+        }
+
+    #RemoveBook .card-body input {
+        font-family: 'Garamond','B Nazanin';
+        font-size: 18px;
+    }
+    #RemoveBook .card-body span {
+        float: right;
+        padding-right: 10px;
+        color: #EF4444;
+        font-size: 18px;
+    }
+
+    #RemoveBook table {
+        text-align: center;
+    }
+
+    #RemoveBook td {
+        font-family: 'Garamond','B Nazanin';
+        font-size: 18px;
+    }
+
+        #RemoveBook td a {
+            padding: 0;
+            display: inline-block;
+        }
+
+    #RemoveBook thead td {
+        border: 1px solid silver;
+        background-color: gray;
+        color: #ffffff;
+        font-family: 'B Badr';
+        font-size: 20px;
+    }
+
+        #RemoveBook thead td:last-of-type {
+            border-left: none;
+        }
+
+        #RemoveBook thead td:first-of-type {
+            border-right: none;
+        }
+
+    #RemoveBook tbody td {
+        border: 1px solid silver;
+    }
+
+        #RemoveBook tbody td:last-of-type {
+            border-left: none;
+        }
+
+        #RemoveBook tbody td:first-of-type {
+            border-right: none;
+        }
+
+    #RemoveBook tbody :nth-of-type(2n+1) {
+        background-color: #F9FAFB;
+    }
+/* #ListBooks */
+#ListBooks {
+    background-color: #F9FAFB;
+    margin-top: 20px;
+}
+
+    #ListBooks .card-header {
+        background-color: #F3E8FF;
+        text-align: center;
+        border-bottom: 2px solid #E9D8FD;
+    }
+
+        #ListBooks .card-header h3 {
+            color: #2D1B4E;
+            font-size: 32px;
+        }
+
+#BooksTable {
+    overflow-x: scroll;
+    max-height: 400px;
+    overflow-y: scroll;
+}
+
+#ListBooks table {
+    text-align: center;
+}
+
+#ListBooks td {
+    font-family: 'Garamond','B Nazanin';
+    font-size: 18px;
+}
+
+    #ListBooks td a {
+        padding: 0;
+        display: inline-block;
+    }
+
+#ListBooks thead td {
+    border: 1px solid silver;
+    background-color: gray;
+    color: #ffffff;
+    font-family: 'B Badr';
+    font-size: 20px;
+}
+
+    #ListBooks thead td:last-of-type {
+        border-left: none;
+    }
+
+    #ListBooks thead td:first-of-type {
+        border-right: none;
+    }
+
+#ListBooks tbody td {
+    border: 1px solid silver;
+}
+
+    #ListBooks tbody td:last-of-type {
+        border-left: none;
+    }
+
+    #ListBooks tbody td:first-of-type {
+        border-right: none;
+    }
+
+#ListBooks tbody :nth-of-type(2n+1) {
+    background-color: #F9FAFB;
+}
+/* #SearchBook */
+#SearchBook {
+    background-color: #F9FAFB;
+    margin-top: 20px;
+}
+
+    #SearchBook .card-header {
+        background-color: #F3E8FF;
+        text-align: center;
+        border-bottom: 2px solid #E9D8FD;
+    }
+
+        #SearchBook .card-header h3 {
+            color: #2D1B4E;
+            font-size: 32px;
+        }
+
+    #SearchBook .card-body input {
+        font-family: 'Garamond','B Nazanin';
+        font-size: 18px;
+    }
+    #SearchBook span {
+        float: right;
+        padding-right: 10px;
+        color: #EF4444;
+        font-size: 18px;
+    }
+
+#BooksTable {
+    overflow-x: scroll;
+    max-height: 400px;
+    overflow-y: scroll;
+}
+
+#SearchBook table {
+    text-align: center;
+}
+
+#SearchBook td {
+    font-family: 'Garamond','B Nazanin';
+    font-size: 18px;
+}
+
+    #SearchBook td a {
+        padding: 0;
+        display: inline-block;
+    }
+
+#SearchBook thead td {
+    border: 1px solid silver;
+    background-color: gray;
+    color: #ffffff;
+    font-family: 'B Badr';
+    font-size: 20px;
+}
+
+    #SearchBook thead td:last-of-type {
+        border-left: none;
+    }
+
+    #SearchBook thead td:first-of-type {
+        border-right: none;
+    }
+
+#SearchBook tbody td {
+    border: 1px solid silver;
+}
+
+    #SearchBook tbody td:last-of-type {
+        border-left: none;
+    }
+
+    #SearchBook tbody td:first-of-type {
+        border-right: none;
+    }
+
+#SearchBook tbody :nth-of-type(2n+1) {
+    background-color: #F9FAFB;
+}

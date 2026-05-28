@@ -14,7 +14,7 @@ namespace AllameDehkhoda.Infrastructure.Configs
             builder.Property(m => m.PhoneNumber).IsRequired().HasMaxLength(11);
             builder.Property(m => m.Address).IsRequired().HasMaxLength(100);
             builder.Property(m => m.RegisterDate).IsRequired();
-            builder.HasMany(m => m.Borrrows).WithOne(b => b.Member).HasForeignKey(b => b.MemberId);
+            builder.HasMany(m => m.Borrows).WithOne(b => b.Member).HasForeignKey(b => b.MemberId);
         }
     }
 }

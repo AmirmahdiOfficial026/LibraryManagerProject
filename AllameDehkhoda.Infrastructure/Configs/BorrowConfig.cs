@@ -11,7 +11,7 @@ namespace AllameDehkhoda.Infrastructure.Configs
             builder.Property(b => b.BorrowDate).IsRequired();
             builder.Property(b => b.IsReturn).IsRequired();
             builder.Property(b => b.DouDate).IsRequired();
-            builder.HasOne(b => b.Member).WithMany(m => m.Borrrows).HasForeignKey(b => b.MemberId);
+            builder.HasOne(b => b.Member).WithMany(m => m.Borrows).HasForeignKey(b => b.MemberId);
             builder.HasOne(b => b.Book).WithMany(m => m.Borrrows).HasForeignKey(b => b.BookId);
         }
     }

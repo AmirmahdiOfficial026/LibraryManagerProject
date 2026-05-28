@@ -1,0 +1,405 @@
+﻿@{
+    ViewData["Title"] = "MemberManager";
+}
+@section Head {
+    <link rel="stylesheet" href="~/css/MemberService.css" asp-append-version="true" />
+}
+@section Scripts {
+    <script src="~/js/MemberValidation.js"></script>
+}
+@model MemberServiceViewModel;
+<main>
+    <section id="AddMember">
+        <div class="container">
+            <div class="card">
+                <div class="card-header">
+                    <h3>فرم افزودن عضو</h3>
+                </div>
+                <div class="card-body">
+                    <form asp-controller="MemberService" asp-action="AddMember">
+                        <div class="row">
+                            <div class="col-12 col-md-6 my-3">
+                                <div class="form-group row">
+                                    <div class="col-3">
+                                        <label for="ssn" class="form-label">کدملی :</label>
+                                    </div>
+                                    <div class="col-9">
+                                        <input autocomplete="off" type="text" id="ssn" name="ssn" class="form-control" required>
+                                        <span></span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-12 col-md-6 my-3">
+                                <div class="form-group row">
+                                    <div class="col-3">
+                                        <label for="firstname" class="form-label">نام :</label>
+                                    </div>
+                                    <div class="col-9">
+                                        <input autocomplete="off" type="text" id="firstname" name="firstname" class="form-control" required>
+                                        <span></span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-12 col-md-6 my-3">
+                                <div class="form-group row">
+                                    <div class="col-3">
+                                        <label for="lastname" class="form-label">نام خانوادگی:</label>
+                                    </div>
+                                    <div class="col-9">
+                                        <input autocomplete="off" type="text" id="lastname" name="lastname" class="form-control" required>
+                                        <span></span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-12 col-md-6 my-3">
+                                <div class="form-group row">
+                                    <div class="col-3">
+                                        <label for="phonenumber" class="form-label">شماره تماس:</label>
+                                    </div>
+                                    <div class="col-9">
+                                        <input autocomplete="off" type="text" id="phonenumber" name="phonenumber" class="form-control" required>
+                                        <span></span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-12 col-md-6 my-3">
+                                <div class="form-group row">
+                                    <div class="col-3">
+                                        <label for="address" class="form-label">آدرس:</label>
+                                    </div>
+                                    <div class="col-9">
+                                        <textarea autocomplete="off" name="address" id="address" cols="10" rows="4" class="form-control" required></textarea>
+                                        <span></span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-12 col-md-6 my-3">
+                                <div class="form-group row">
+                                    <div class="col-3">
+                                        <label for="regesterdate" class="form-label">تاریخ ثبت نام:</label>
+                                    </div>
+                                    <div class="col-9">
+                                        <input value="@DateTime.Now.ToString("yyyy-MM-ddTHH:mm:ss")"
+                                               type="datetime-local"
+                                               name="regesterdate"
+                                               id="regesterdate"
+                                               class="form-control"
+                                               readonly>
+                                        <span></span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-12">
+                                <button type="submit" class="btn btn-success">افزودن</button>
+                                <button type="reset" class="btn btn-secondary">پاک کردن</button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section id="EditMember">
+        <div class="container">
+            <div class="card">
+                <div class="card-header">
+                    <h3>فرم بروزرسانی عضو</h3>
+                </div>
+                <div class="card-body">
+                    <form asp-controller="MemberService" asp-action="SearchSSNEdit">
+                        <div class="row">
+                            <div class="col-12 col-lg-6 row">
+                                <div class="col-3">
+                                    <button type="submit" class="btn btn-primary w-100">جستجو</button>
+                                </div>
+                                <div class="col-9">
+                                    <input min="1" autocorrect="off" type="number" class="form-control" name="ssnSearchEdit" id="ssnSearchEdit" required placeholder="کد ملی">
+                                    <span></span>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+                @if (Model.MemberEditViewModel.MemberDTO != null)
+                {
+                    <div class="card-footer">
+                        <form asp-controller="MemberService" asp-action="EditMember">
+                            <div class="row">
+                                <div class="col-12 col-lg-6 row my-3">
+                                    <div class="col-3">
+                                        <label for="ssnResult">کدملی :</label>
+                                    </div>
+                                    <div class="col-9">
+                                        <input min="1" autocorrect="off" type="number"
+                                               name="ssnResult" id="ssnResult" class="form-control" value="@Model.MemberEditViewModel.MemberDTO.SSN" required readonly>
+                                        <span></span>
+                                    </div>
+                                </div>
+                                <div class="col-12 col-lg-6 row my-3">
+                                    <div class="col-3">
+                                        <label for="fNameResult">نام :</label>
+                                    </div>
+                                    <div class="col-9">
+                                        <input autocorrect="off" type="text" name="fNameResult"
+                                               id="fNameResult" class="form-control" value="@Model.MemberEditViewModel.MemberDTO.Firstname" required>
+                                        <span></span>
+                                    </div>
+                                </div>
+                                <div class="col-12 col-lg-6 row my-3">
+                                    <div class="col-3">
+                                        <label for="lNameResult">نام خانوادگی :</label>
+                                    </div>
+                                    <div class="col-9">
+                                        <input autocorrect="off" type="text" name="lNameResult"
+                                               id="lNameResult" class="form-control" value="@Model.MemberEditViewModel.MemberDTO.Lastname" required>
+                                        <span></span>
+                                    </div>
+                                </div>
+                                <div class="col-12 col-lg-6 row my-3">
+                                    <div class="col-3">
+                                        <label for="pNumberResult">شماره تماس :</label>
+                                    </div>
+                                    <div class="col-9">
+                                        <input autocorrect="off" type="text" name="pNumberResult"
+                                               id="pNumberResult" class="form-control" value="@Model.MemberEditViewModel.MemberDTO.PhoneNumber" required>
+                                        <span></span>
+                                    </div>
+                                </div>
+                                <div class="col-12 col-lg-6 row my-3">
+                                    <div class="col-3">
+                                        <label for="addressResult">ادرس :</label>
+                                    </div>
+                                    <div class="col-9">
+                                        <textarea name="addressResult" id="addressResult" class="form-control" rows="4" cols="10" required>@Model.MemberEditViewModel.MemberDTO.Address</textarea>
+                                        <span></span>
+                                    </div>
+                                </div>
+                                <div class="col-12">
+                                    <button type="submit" class="btn btn-warning">بروزرسانی کتاب</button>
+                                    <button type="reset" class="btn btn-secondary">پاک کردن</button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                }
+                else
+                {
+                    <div class="card-footer">
+                        <div class="alert alert-primary">
+                            <h3>برای بروزرسانی لطفا فیلد کدملی را پرکنید</h3>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+    </section>
+    <section id="RemoveMember">
+        <div class="container">
+            <div class="card">
+                <div class="card-header">
+                    <h3>فرم حذف یا بازیابی عضو</h3>
+                </div>
+                <div class="card-body">
+                    <form asp-controller="MemberService" asp-action="SearchSSNRemove">
+                        <div class="row">
+                            <div class="col-12 col-lg-6 row">
+                                <div class="col-3">
+                                    <button type="submit" class="btn btn-primary w-100">جستجو</button>
+                                </div>
+                                <div class="col-9">
+                                    <input autocomplete="off" type="number" class="form-control" min="1" name="ssnSearchRemove" id="ssnSearchRemove" required placeholder="کد ملی">
+                                    <span></span>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+                <div class="card-footer">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <td>شناسه</td>
+                                <td>کدملی</td>
+                                <td>نام</td>
+                                <td>نام خانوادگی</td>
+                                <td>وضعیت</td>
+                                <td>عملیات</td>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @if (Model?.MemberRemoveViewModel.MemberDTO != null)
+                            {
+                                <tr>
+                                    <td>@Model.MemberRemoveViewModel.MemberDTO.Id</td>
+                                    <td>@Model.MemberRemoveViewModel.MemberDTO.SSN</td>
+                                    <td>@Model.MemberRemoveViewModel.MemberDTO.Firstname</td>
+                                    <td>@Model.MemberRemoveViewModel.MemberDTO.Lastname</td>
+                                    <td>@Model.MemberRemoveViewModel.MemberDTO.Status</td>
+                                    <td>
+                                        @if (Model.MemberRemoveViewModel.MemberDTO.Status != "حذف شده")
+                                        {
+                                            <a class="btn btn-danger"
+                                               asp-controller="MemberService"
+                                               asp-action="RemoveMember"
+                                               asp-route-idRemove="@Model.MemberRemoveViewModel.MemberDTO.Id"
+                                               onclick="return confirm('آیا از حذف کاربر اطمینان دارید؟')">
+                                                <img src="~/Img/deleteforever.png" alt="deletebook" />
+                                            </a>
+                                        }
+                                        else
+                                        {
+                                            <a class="btn btn-success"
+                                               asp-controller="MemberService"
+                                               asp-action="RestoreMember"
+                                               asp-route-idRestore="@Model.MemberRemoveViewModel.MemberDTO.Id"
+                                               onclick="return confirm('آیا از بازیابی کاربر اطمینان دارید؟')">
+                                                <img src="~/Img/autorenew.png" alt="restorebook" />
+                                            </a>
+                                        }
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section id="ListMembers">
+        <div class="container">
+            <div class="card">
+                <div class="card-header">
+                    <h3>لیست اعضا</h3>
+                </div>
+                <div class="card-body">
+                    <form asp-controller="MemberService" asp-action="FilterMember" class="row">
+                        <div class="col-12 col-md-6 row my-3">
+                            <div class="col-3">
+                                <label for="">وضعیت : </label>
+                            </div>
+                            <div class="col-9">
+                                <select name="statusValue" id="statusValue" class="form-control">
+                                    @if (Model.FilterMemberViewModel.StatusValue == 1)
+                                    {
+                                        <option value="1" selected>همه</option>
+                                        <option value="2">حذف شده</option>
+                                        <option value="3">حذف نشده</option>
+
+                                    }
+                                    else if (Model.FilterMemberViewModel.StatusValue == 2)
+                                    {
+                                        <option value="1">همه</option>
+                                        <option value="2" selected>حذف شده</option>
+                                        <option value="3">حذف نشده</option>
+                                    }
+                                    else
+                                    {
+                                        <option value="1">همه</option>
+                                        <option value="2">حذف شده</option>
+                                        <option value="3" selected>حذف نشده</option>
+                                    }
+                                </select>
+                            </div>
+                        </div>
+                        <div class="col-12 my-3 text-center">
+                            <button type="submit" class="btn btn-primary btn-lg">جستجو</button>
+                            <button type="reset" class="btn btn-secondary btn-lg">پاک کردن</button>
+                        </div>
+                    </form>
+                </div>
+                <div class="card-footer">
+                    <div id="MembersTable">
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <td>شناسه</td>
+                                    <td>کد ملی</td>
+                                    <td>نام</td>
+                                    <td>نام خانوادگی</td>
+                                    <td>شماره تماس</td>
+                                    <td>آدرس</td>
+                                    <td>تاریخ عضویت</td>
+                                    <td>وضعیت</td>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @if (Model.FilterMemberViewModel.MemberDTOs.Count != 0)
+                                {
+                                    @foreach (var item in Model.FilterMemberViewModel.MemberDTOs)
+                                    {
+                                        <tr>
+                                            <td>@item.Id</td>
+                                            <td>@item.SSN</td>
+                                            <td>@item.Firstname</td>
+                                            <td>@item.Lastname</td>
+                                            <td>@item.PhoneNumber</td>
+                                            <td>@item.Address</td>
+                                            <td>@item.RegisterDate</td>
+                                            <td>@item.Status</td>
+                                        </tr>
+                                    }
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section id="SearchMember">
+        <div class="container">
+            <div class="card">
+                <div class="card-header">
+                    <h3>جتسجوی عضو با کدملی</h3>
+                </div>
+                <div class="card-body">
+                    <form asp-controller="MemberService" asp-action="ShowInfoMember">
+                        <div class="row">
+                            <div class="col-12 col-lg-6 row">
+                                <div class="col-3">
+                                    <button type="submit" class="btn btn-primary w-100">جستجو</button>
+                                </div>
+                                <div class="col-9">
+                                    <input type="number" class="form-control" name="ssnShowInfo" id="ssnShowInfo" required
+                                           placeholder="کد ملی">
+                                    <span></span>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+                <div class="card-footer">
+                    <div id="MembersTable">
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <td>شناسه</td>
+                                    <td>کدملی</td>
+                                    <td>نام</td>
+                                    <td>نام خانوادگی</td>
+                                    <td>شماره تماس</td>
+                                    <td>آدرس</td>
+                                    <td>تاریخ عضویت</td>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @if (Model?.MemberShowInfoViewModel.MemberDTO != null)
+                                {
+                                    <tr>
+                                        <td>@Model.MemberShowInfoViewModel.MemberDTO.Id</td>
+                                        <td>@Model.MemberShowInfoViewModel.MemberDTO.SSN</td>
+                                        <td>@Model.MemberShowInfoViewModel.MemberDTO.Firstname</td>
+                                        <td>@Model.MemberShowInfoViewModel.MemberDTO.Lastname</td>
+                                        <td>@Model.MemberShowInfoViewModel.MemberDTO.PhoneNumber</td>
+                                        <td>@Model.MemberShowInfoViewModel.MemberDTO.Address</td>
+                                        <td>@Model.MemberShowInfoViewModel.MemberDTO.RegisterDate</td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>

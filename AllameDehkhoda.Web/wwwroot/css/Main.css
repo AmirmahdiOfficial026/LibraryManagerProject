@@ -1,0 +1,371 @@
+* {
+    padding: 0;
+    margin: 0;
+    list-style: none;
+    text-decoration: none !important;
+    font-family: 'B Nazanin';
+    direction: rtl;
+}
+
+body {
+    background-color: #F0F2F5;
+    overflow-x: hidden;
+}
+
+main {
+    margin-top: 63px;
+}
+/* NavBar */
+#Navbar {
+    background-color: #2D1B4E;
+    position: fixed;
+    width: 100%;
+    height: 70px;
+    z-index: 100;
+    top: 0;
+}
+
+#IconMenu {
+    margin-top: 5px;
+    cursor: pointer;
+    width: 40px;
+    height: 50px;
+    float: left;
+}
+
+    #IconMenu img {
+        width: 40px;
+        height: 50px;
+    }
+
+#ItemMenu {
+    width: 140px;
+    height: 100pc;
+    position: absolute;
+    right: -140px;
+    text-align: center;
+    top: 0;
+    z-index: 10;
+    background-color: rgba(0, 0, 0, 0.774);
+    transition: .5s;
+}
+
+.rigth {
+    right: 0 !important;
+    transition: .5s;
+}
+
+#ItemMenu ul {
+    margin-top: 70px;
+}
+
+#ItemMenu li {
+    margin: 30px auto;
+    text-align: center;
+}
+
+#ItemMenu a {
+    color: #E2E2E6;
+    font-size: 22px;
+}
+
+    #ItemMenu a:hover {
+        color: #C4B5FD;
+    }
+/* Header */
+#BorrowToday .row {
+    margin: 15px auto;
+    background-color: #FFFFFF;
+    border: 1px solid #E9D8FD;
+    border-radius: 5px;
+}
+
+#TopTitleBorrowToday {
+    background-color: #F3E8FF;
+    width: 100%;
+    text-align: center;
+    padding: 15px;
+}
+
+    #TopTitleBorrowToday h3 {
+        font-family: 'N Titr';
+    }
+
+#ItemsBorrowToday {
+    width: 100%;
+    overflow-x: scroll;
+    text-align: center;
+    padding: 0;
+    max-height: 400px;
+    overflow-y: scroll;
+}
+
+    #ItemsBorrowToday thead td {
+        border: 1px solid silver;
+        background-color: gray;
+        color: #ffffff;
+        font-family: 'B Badr';
+        font-size: 20px;
+    }
+
+        #ItemsBorrowToday thead td:last-of-type {
+            border-left: none;
+        }
+
+        #ItemsBorrowToday thead td:first-of-type {
+            border-right: none;
+        }
+
+    #ItemsBorrowToday tbody td {
+        border: 1px solid silver;
+    }
+
+        #ItemsBorrowToday tbody td:last-of-type {
+            border-left: none;
+        }
+
+        #ItemsBorrowToday tbody td:first-of-type {
+            border-right: none;
+        }
+
+    #ItemsBorrowToday tbody :nth-of-type(2n+1) {
+        background-color: #F9FAFB;
+    }
+
+    #ItemsBorrowToday tbody tr:hover td {
+        background-color: #FEF3C7;
+    }
+
+#ButtonBorrowToday {
+    margin: 0 auto;
+    text-align: center;
+}
+
+    #ButtonBorrowToday a {
+        display: inline-block;
+        width: 130px;
+        margin: 10px auto;
+        background-color: #7B2CBF;
+        color: white;
+        padding: 10px 5px;
+        font-size: 22px;
+        text-align: center;
+        border-radius: 10px;
+        transition: .3s;
+    }
+
+        #ButtonBorrowToday a:hover {
+            background-color: #9D4EDD;
+        }
+
+#BorrowToday table {
+    text-align: center;
+}
+
+#BorrowToday td {
+    font-family: 'Garamond','B Nazanin';
+    font-size: 18px;
+}
+
+    #BorrowToday td a {
+        padding: 0;
+        display: inline-block;
+    }
+
+#BorrowToday thead td {
+    border: 1px solid silver;
+    background-color: gray;
+    color: #ffffff;
+    font-family: 'B Badr';
+    font-size: 20px;
+}
+
+    #BorrowToday thead td:last-of-type {
+        border-left: none;
+    }
+
+    #BorrowToday thead td:first-of-type {
+        border-right: none;
+    }
+
+#BorrowToday tbody td {
+    border: 1px solid silver;
+}
+
+    #BorrowToday tbody td:last-of-type {
+        border-left: none;
+    }
+
+    #BorrowToday tbody td:first-of-type {
+        border-right: none;
+    }
+
+#BorrowToday tbody :nth-of-type(2n+1) {
+    background-color: #F9FAFB;
+}
+/*Pouplur Books*/
+#PoupularBooks {
+    margin: 120px auto;
+}
+#PoupularBooks .row {
+    margin: 15px auto;
+    background-color: #FFFFFF;
+    border: 1px solid #E9D8FD;
+    border-radius: 5px;
+}
+
+#TopTitleBorrowToday {
+    background-color: #F3E8FF;
+    width: 100%;
+    text-align: center;
+    padding: 15px;
+}
+
+    #TopTitleBorrowToday h3 {
+        font-family: 'N Titr';
+    }
+
+#ItemsBorrowToday {
+    width: 100%;
+    overflow-x: scroll;
+    text-align: center;
+    padding: 0;
+    max-height: 400px;
+    overflow-y: scroll;
+}
+
+    #ItemsBorrowToday thead td {
+        border: 1px solid silver;
+        background-color: gray;
+        color: #ffffff;
+        font-family: 'B Badr';
+        font-size: 20px;
+    }
+
+        #ItemsBorrowToday thead td:last-of-type {
+            border-left: none;
+        }
+
+        #ItemsBorrowToday thead td:first-of-type {
+            border-right: none;
+        }
+
+    #ItemsBorrowToday tbody td {
+        border: 1px solid silver;
+    }
+
+        #ItemsBorrowToday tbody td:last-of-type {
+            border-left: none;
+        }
+
+        #ItemsBorrowToday tbody td:first-of-type {
+            border-right: none;
+        }
+
+    #ItemsBorrowToday tbody :nth-of-type(2n+1) {
+        background-color: #F9FAFB;
+    }
+
+    #ItemsBorrowToday tbody tr:hover td {
+        background-color: #FEF3C7;
+    }
+
+#ButtonBorrowToday {
+    margin: 0 auto;
+    text-align: center;
+}
+
+    #ButtonBorrowToday a {
+        display: inline-block;
+        width: 130px;
+        margin: 10px auto;
+        background-color: #7B2CBF;
+        color: white;
+        padding: 10px 5px;
+        font-size: 22px;
+        text-align: center;
+        border-radius: 10px;
+        transition: .3s;
+    }
+
+        #ButtonBorrowToday a:hover {
+            background-color: #9D4EDD;
+        }
+
+#PoupularBooks table {
+    text-align: center;
+}
+
+#PoupularBooks td {
+    font-family: 'Garamond', 'B Nazanin';
+    font-size: 18px;
+}
+
+    #PoupularBooks td a {
+        padding: 0;
+        display: inline-block;
+    }
+
+#PoupularBooks thead td {
+    border: 1px solid silver;
+    background-color: gray;
+    color: #ffffff;
+    font-family: 'B Badr';
+    font-size: 20px;
+}
+
+    #PoupularBooks thead td:last-of-type {
+        border-left: none;
+    }
+
+    #PoupularBooks thead td:first-of-type {
+        border-right: none;
+    }
+
+#PoupularBooks tbody td {
+    border: 1px solid silver;
+}
+
+    #PoupularBooks tbody td:last-of-type {
+        border-left: none;
+    }
+
+    #PoupularBooks tbody td:first-of-type {
+        border-right: none;
+    }
+
+#PoupularBooks tbody :nth-of-type(2n+1) {
+    background-color: #F9FAFB;
+}
+
+
+@media (min-width:768px) {
+    /* Navbar */
+    #IconMenu {
+        display: none;
+    }
+
+    #ItemMenu {
+        right: 0;
+        width: auto;
+        background-color: transparent;
+        position: relative;
+        height: auto;
+    }
+
+        #ItemMenu ul {
+            margin-top: 0;
+        }
+
+        #ItemMenu li {
+            display: inline-block;
+            margin: 10px auto;
+            padding: 5px 20px;
+        }
+}
+
+@media (min-width:992px) {
+}
+
+@media (min-width:1200px) {
+}

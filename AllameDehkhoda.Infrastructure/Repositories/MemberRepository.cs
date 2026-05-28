@@ -17,13 +17,17 @@ namespace AllameDehkhoda.Infrastructure.Repositories
         public async Task<Member> GetMemberBySSN(string ssn)
         {
             using var context = await _contextFactory.CreateDbContextAsync();
-            return await context.Members.SingleOrDefaultAsync(m => m.SocialSecurityNumber == ssn && !m.IsDeleted);
+            return await context.Members.SingleOrDefaultAsync(m => m.SocialSecurityNumber == ssn);
         }
-
+        public async Task<Member> GetMemberAndBorrowsAsync(string ssn)
+        {
+            using var context = await _contextFactory.CreateDbContextAsync();
+            return await context.Members.Include(m => m.Borrows).AsNoTracking().SingleOrDefaultAsync(m => m.SocialSecurityNumber == ssn);
+        }
         public async Task<List<Member>> GetReportDataAsync(string? ssn, string? fname, string? lname, string status)
         {
             using var context = await _contextFactory.CreateDbContextAsync();
-            var query = context.Members.Include(m => m.Borrrows).AsQueryable();
+            var query = context.Members.Include(m => m.Borrows).AsQueryable();
             if (!string.IsNullOrWhiteSpace(ssn))
                 query = query.Where(m => m.SocialSecurityNumber == ssn);
             if (!string.IsNullOrWhiteSpace(fname))
@@ -35,10 +39,10 @@ namespace AllameDehkhoda.Infrastructure.Repositories
                 switch (status)
                 {
                     case "فعال":
-                        query = query.Where(m => m.Borrrows.Any(br => !br.IsDeleted));
+                        query = query.Where(m => m.Borrows.Any(br => !br.IsDeleted));
                         break;
                     case "غیر فعال":
-                        query = query.Where(m => m.Borrrows.Any(br => br.IsDeleted));
+                        query = query.Where(m => m.Borrows.Any(br => br.IsDeleted));
                         break;
                     default:
                         query = query;

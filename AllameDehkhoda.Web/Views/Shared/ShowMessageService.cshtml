@@ -1,0 +1,27 @@
+﻿@using AllameDehkhoda.Application.Common;
+@model ServiceResult;
+@{
+    ViewData["Title"] = "MessagePage";
+}
+
+@if (Model != null || TempData["ErrorService"] != null)
+{
+    <div class="container" style="font-size:24px;text-align:center;direction:rtl">
+        @if (Model != null)
+        {
+            @if (Model.IsSuccess)
+            {
+                <div class="alert alert-success">@Model.Message</div>
+            }
+            else
+            {
+                <div class="alert alert-danger">@Model.Message</div>
+            }
+        }
+        else if (TempData["ErrorService"] != null)
+        {
+            <div class="alert alert-danger">@TempData["ErrorService"]</div>
+        }
+        <a class="btn btn-secondary" asp-controller="Home" asp-action="Index">بازگشت به صفحه اصلی</a>
+    </div>
+}

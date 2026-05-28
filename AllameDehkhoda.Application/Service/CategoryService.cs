@@ -23,5 +23,28 @@ namespace AllameDehkhoda.Application.Service
                 Description = c.Description,
             }).ToList();
         }
+
+        public async Task<CategoryDTO> GetCategoryById(int id)
+        {
+            Category category = await _categoryRepository.GetByIdAsync(id);
+            if (category == null)
+                return null;
+            else
+                return new CategoryDTO
+                {
+                    Id = category.Id,
+                    Name = category.Name,
+                    Description = category.Description,
+                };
+        }
+
+        public async Task<string> GetCategoryNameById(int id)
+        {
+            Category category = await _categoryRepository.GetByIdAsync(id);
+            if (category == null)
+                return null;
+            else
+                return category.Name;
+        }
     }
 }

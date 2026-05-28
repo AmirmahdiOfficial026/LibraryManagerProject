@@ -10,6 +10,7 @@ namespace AllameDehkhoda.Application.DTO
         public string PhoneNumber { get; set; }
         public string Address { get; set; }
         public DateTime RegisterDate { get; set; }
+        public string Status { get; set; }
         public bool IsDeleted { get; set; }
 
     }

@@ -1,0 +1,364 @@
+﻿.container {
+    padding: 0;
+}
+/* MemberAdded */
+#AddMember {
+    background-color: #F9FAFB;
+}
+
+    #AddMember .card-header {
+        background-color: #F3E8FF;
+        text-align: center;
+        border-bottom: 2px solid #E9D8FD;
+    }
+
+        #AddMember .card-header h3 {
+            color: #2D1B4E;
+            font-size: 32px;
+        }
+
+    #AddMember .card-body label {
+        font-size: 20px;
+    }
+
+    #AddMember .card-body input {
+        font-family: 'Garamond','B Nazanin';
+        font-size: 18px;
+    }
+
+    #AddMember .card-body span {
+        float: right;
+        padding-right: 10px;
+        color: #EF4444;
+        font-size: 18px;
+    }
+
+    #AddMember .card-body button {
+        width: 100px;
+        margin: 15px auto;
+    }
+/* MemberEdit */
+#EditMember {
+    background-color: #F9FAFB;
+    margin-top: 20px;
+}
+
+    #EditMember .card-header {
+        background-color: #F3E8FF;
+        text-align: center;
+        border-bottom: 2px solid #E9D8FD;
+    }
+
+        #EditMember .card-header h3 {
+            color: #2D1B4E;
+            font-size: 32px;
+        }
+
+    #EditMember .card-footer label {
+        font-size: 20px;
+    }
+
+    #EditMember input {
+        font-family: 'Garamond','B Nazanin';
+        font-size: 18px;
+    }
+
+    #EditMember span {
+        float: right;
+        padding-right: 10px;
+        color: #EF4444;
+        font-size: 18px;
+    }
+
+    #EditMember .card-footer button {
+        width: 120px;
+    }
+/* Remove Member */
+#RemoveMember {
+    background-color: #F9FAFB;
+    margin-top: 20px;
+}
+
+    #RemoveMember .card-header {
+        background-color: #F3E8FF;
+        text-align: center;
+        border-bottom: 2px solid #E9D8FD;
+    }
+
+        #RemoveMember .card-header h3 {
+            color: #2D1B4E;
+            font-size: 32px;
+        }
+
+    #RemoveMember input {
+        font-family: 'Garamond','B Nazanin';
+        font-size: 18px;
+    }
+
+    #RemoveMember span {
+        float: right;
+        padding-right: 10px;
+        color: #EF4444;
+        font-size: 18px;
+    }
+
+    #RemoveMember table {
+        text-align: center;
+    }
+
+    #RemoveMember td {
+        font-family: 'Garamond','B Nazanin';
+        font-size: 18px;
+    }
+
+        #RemoveMember td a {
+            padding: 0;
+            display: inline-block;
+        }
+
+    #RemoveMember thead td {
+        border: 1px solid silver;
+        background-color: gray;
+        color: #ffffff;
+        font-family: 'B Badr';
+        font-size: 20px;
+    }
+
+        #RemoveMember thead td:last-of-type {
+            border-left: none;
+        }
+
+        #RemoveMember thead td:first-of-type {
+            border-right: none;
+        }
+
+    #RemoveMember tbody td {
+        border: 1px solid silver;
+    }
+
+        #RemoveMember tbody td:last-of-type {
+            border-left: none;
+        }
+
+        #RemoveMember tbody td:first-of-type {
+            border-right: none;
+        }
+
+    #RemoveMember tbody :nth-of-type(2n+1) {
+        background-color: #F9FAFB;
+    }
+/* #ListMembers */
+#ListMembers {
+    background-color: #F9FAFB;
+    margin-top: 20px;
+}
+
+    #ListMembers .card-header {
+        background-color: #F3E8FF;
+        text-align: center;
+        border-bottom: 2px solid #E9D8FD;
+    }
+
+        #ListMembers .card-header h3 {
+            color: #2D1B4E;
+            font-size: 32px;
+        }
+
+#MembersTable {
+    overflow-x: scroll;
+    max-height: 400px;
+    overflow-y: scroll;
+}
+
+    #ListMembers table {
+        text-align: center;
+    }
+
+    #ListMembers td {
+        font-family: 'Garamond','B Nazanin';
+        font-size: 18px;
+    }
+
+        #ListMembers td a {
+            padding: 0;
+            display: inline-block;
+        }
+
+    #ListMembers thead td {
+        border: 1px solid silver;
+        background-color: gray;
+        color: #ffffff;
+        font-family: 'B Badr';
+        font-size: 20px;
+    }
+
+        #ListMembers thead td:last-of-type {
+            border-left: none;
+        }
+
+        #ListMembers thead td:first-of-type {
+            border-right: none;
+        }
+
+    #ListMembers tbody td {
+        border: 1px solid silver;
+    }
+
+        #ListMembers tbody td:last-of-type {
+            border-left: none;
+        }
+
+        #ListMembers tbody td:first-of-type {
+            border-right: none;
+        }
+
+    #ListMembers tbody :nth-of-type(2n+1) {
+        background-color: #F9FAFB;
+    }
+/* #ListBooks */
+#ListBooks {
+    background-color: #F9FAFB;
+    margin-top: 20px;
+}
+
+    #ListBooks .card-header {
+        background-color: #F3E8FF;
+        text-align: center;
+        border-bottom: 2px solid #E9D8FD;
+    }
+
+        #ListBooks .card-header h3 {
+            color: #2D1B4E;
+            font-size: 32px;
+        }
+
+#BooksTable {
+    overflow-x: scroll;
+    max-height: 400px;
+    overflow-y: scroll;
+}
+
+#ListBooks table {
+    text-align: center;
+}
+
+#ListBooks td {
+    font-family: 'Garamond','B Nazanin';
+    font-size: 18px;
+}
+
+    #ListBooks td a {
+        padding: 0;
+        display: inline-block;
+    }
+
+#ListBooks thead td {
+    border: 1px solid silver;
+    background-color: gray;
+    color: #ffffff;
+    font-family: 'B Badr';
+    font-size: 20px;
+}
+
+    #ListBooks thead td:last-of-type {
+        border-left: none;
+    }
+
+    #ListBooks thead td:first-of-type {
+        border-right: none;
+    }
+
+#ListBooks tbody td {
+    border: 1px solid silver;
+}
+
+    #ListBooks tbody td:last-of-type {
+        border-left: none;
+    }
+
+    #ListBooks tbody td:first-of-type {
+        border-right: none;
+    }
+
+#ListBooks tbody :nth-of-type(2n+1) {
+    background-color: #F9FAFB;
+}
+/* #SearchMember */
+#SearchMember {
+    background-color: #F9FAFB;
+    margin-top: 20px;
+}
+
+    #SearchMember .card-header {
+        background-color: #F3E8FF;
+        text-align: center;
+        border-bottom: 2px solid #E9D8FD;
+    }
+
+        #SearchMember .card-header h3 {
+            color: #2D1B4E;
+            font-size: 32px;
+        }
+    #SearchMember input {
+        font-family: 'Garamond','B Nazanin';
+        font-size: 18px;
+    }
+    #SearchMember span {
+        float: right;
+        padding-right: 10px;
+        color: #EF4444;
+        font-size: 18px;
+    }
+
+#MembersTable {
+    overflow-x: scroll;
+    max-height: 400px;
+    overflow-y: scroll;
+}
+
+#SearchMember table {
+    text-align: center;
+}
+
+#SearchMember td {
+    font-family: 'Garamond','B Nazanin';
+    font-size: 18px;
+}
+
+    #SearchMember td a {
+        padding: 0;
+        display: inline-block;
+    }
+
+#SearchMember thead td {
+    border: 1px solid silver;
+    background-color: gray;
+    color: #ffffff;
+    font-family: 'B Badr';
+    font-size: 20px;
+}
+
+    #SearchMember thead td:last-of-type {
+        border-left: none;
+    }
+
+    #SearchMember thead td:first-of-type {
+        border-right: none;
+    }
+
+#SearchMember tbody td {
+    border: 1px solid silver;
+}
+
+    #SearchMember tbody td:last-of-type {
+        border-left: none;
+    }
+
+    #SearchMember tbody td:first-of-type {
+        border-right: none;
+    }
+
+#SearchMember tbody :nth-of-type(2n+1) {
+    background-color: #F9FAFB;
+}
+

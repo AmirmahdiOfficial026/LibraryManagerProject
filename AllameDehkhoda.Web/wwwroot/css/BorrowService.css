@@ -1,0 +1,227 @@
+﻿.container {
+    padding: 0;
+}
+/* AddBorrow */
+#addBorrow {
+    background-color: #F9FAFB;
+}
+
+    #addBorrow .card-header {
+        background-color: #F3E8FF;
+        text-align: center;
+        border-bottom: 2px solid #E9D8FD;
+    }
+
+        #addBorrow .card-header h3 {
+            color: #2D1B4E;
+            font-size: 32px;
+        }
+
+    #addBorrow label {
+        font-size: 20px;
+    }
+
+    #addBorrow input {
+        font-family: 'Garamond','B Nazanin';
+        font-size: 18px;
+    }
+
+    #addBorrow div {
+        font-family: 'Garamond','B Nazanin';
+        font-size: 18px;
+    }
+
+    #addBorrow .card-body span {
+        float: right;
+        padding-right: 10px;
+        color: #EF4444;
+        font-size: 18px;
+    }
+
+    #addBorrow button {
+        width: 100px;
+        margin: 15px auto;
+    }
+
+#topBorrowFilds div {
+    border: 2px solid gainsboro;
+    width: 100%;
+}
+/* Return Borrow */
+#ReturnBorrow {
+    background-color: #F9FAFB;
+    margin-top: 20px;
+}
+
+    #ReturnBorrow .card-header {
+        background-color: #F3E8FF;
+        text-align: center;
+        border-bottom: 2px solid #E9D8FD;
+    }
+
+        #ReturnBorrow .card-header h3 {
+            color: #2D1B4E;
+            font-size: 32px;
+        }
+
+    #ReturnBorrow label {
+        font-size: 20px;
+    }
+
+    #ReturnBorrow input {
+        font-family: 'Garamond', 'B Nazanin';
+        font-size: 18px;
+    }
+
+    #ReturnBorrow .card-body span {
+        float: right;
+        padding-right: 10px;
+        color: #EF4444;
+        font-size: 18px;
+    }
+
+    #ReturnBorrow button {
+        width: 100px;
+        margin: 15px auto;
+    }
+
+#TableReturn {
+    overflow-x: scroll;
+    max-height: 400px;
+    overflow-y: scroll;
+}
+
+#ReturnBorrow table {
+    text-align: center;
+}
+
+#ReturnBorrow td {
+    font-family: 'Garamond', 'B Nazanin';
+    font-size: 18px;
+}
+
+    #ReturnBorrow td a {
+        padding: 0;
+        display: inline-block;
+    }
+
+#ReturnBorrow thead td {
+    border: 1px solid silver;
+    background-color: gray;
+    color: #ffffff;
+    font-family: 'B Badr';
+    font-size: 20px;
+}
+
+    #ReturnBorrow thead td:last-of-type {
+        border-left: none;
+    }
+
+    #ReturnBorrow thead td:first-of-type {
+        border-right: none;
+    }
+
+#ReturnBorrow tbody td {
+    border: 1px solid silver;
+}
+
+    #ReturnBorrow tbody td:last-of-type {
+        border-left: none;
+    }
+
+    #ReturnBorrow tbody td:first-of-type {
+        border-right: none;
+    }
+
+#ReturnBorrow tbody :nth-of-type(2n+1) {
+    background-color: #F9FAFB;
+}
+/* List Borrows */
+#ListBorrows {
+    background-color: #F9FAFB;
+    margin-top: 20px;
+}
+
+    #ListBorrows .card-header {
+        background-color: #F3E8FF;
+        text-align: center;
+        border-bottom: 2px solid #E9D8FD;
+    }
+
+        #ListBorrows .card-header h3 {
+            color: #2D1B4E;
+            font-size: 32px;
+        }
+
+    #ListBorrows label {
+        font-size: 20px;
+    }
+
+    #ListBorrows input {
+        font-family: 'Garamond', 'B Nazanin';
+        font-size: 18px;
+    }
+
+    #ListBorrows .card-body span {
+        float: right;
+        padding-right: 10px;
+        color: #EF4444;
+        font-size: 18px;
+    }
+
+    #ListBorrows button {
+        width: 100px;
+        margin: 15px auto;
+    }
+
+#TableReturn {
+    overflow-x: scroll;
+    max-height: 400px;
+    overflow-y: scroll;
+}
+
+#ListBorrows table {
+    text-align: center;
+}
+
+#ListBorrows td {
+    font-family: 'Garamond', 'B Nazanin';
+    font-size: 18px;
+}
+
+    #ListBorrows td a {
+        padding: 0;
+        display: inline-block;
+    }
+
+#ListBorrows thead td {
+    border: 1px solid silver;
+    background-color: gray;
+    color: #ffffff;
+    font-family: 'B Badr';
+    font-size: 20px;
+}
+
+    #ListBorrows thead td:last-of-type {
+        border-left: none;
+    }
+
+    #ListBorrows thead td:first-of-type {
+        border-right: none;
+    }
+
+#ListBorrows tbody td {
+    border: 1px solid silver;
+}
+
+    #ListBorrows tbody td:last-of-type {
+        border-left: none;
+    }
+
+    #ListBorrows tbody td:first-of-type {
+        border-right: none;
+    }
+
+#ListBorrows tbody :nth-of-type(2n+1) {
+    background-color: #F9FAFB;
+}

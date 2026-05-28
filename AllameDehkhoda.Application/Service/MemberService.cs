@@ -3,6 +3,8 @@ using AllameDehkhoda.Application.DTO;
 using AllameDehkhoda.Application.Interfaces;
 using AllameDehkhoda.Domain.Entities;
 using AllameDehkhoda.Domain.Interfacies;
+using System.Globalization;
+using System.Text.RegularExpressions;
 
 namespace AllameDehkhoda.Application.Service
 {
@@ -20,19 +22,47 @@ namespace AllameDehkhoda.Application.Service
         {
             try
             {
-                Member member = new Member
+                var ssnIsAvaile = await _memberRepository.GetMemberBySSN(memberDTO.SSN);
+                if (ssnIsAvaile == null)
                 {
-                    Id = memberDTO.Id,
-                    Firstname = memberDTO.Firstname,
-                    Lastname = memberDTO.Lastname,
-                    SocialSecurityNumber = memberDTO.SSN,
-                    PhoneNumber = memberDTO.PhoneNumber,
-                    Address = memberDTO.Address,
-                    RegisterDate = memberDTO.RegisterDate,
-                    IsDeleted = false,
-                };
-                await _memberRepository.AddAsync(member);
-                return ServiceResult.Success(AppMessage.MemberAdded);
+                    Regex persianLettersComplete = new Regex(@"[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF\uFB50-\uFDFF\uFE70-\uFEFF]");
+                    if (!Regex.IsMatch(memberDTO.SSN, @"^\d{10}$"))
+                    {
+                        return ServiceResult.Failure(AppMessage.SSNNotTrue);
+                    }
+                    else if (!persianLettersComplete.IsMatch(memberDTO.Firstname))
+                    {
+                        return ServiceResult.Failure(AppMessage.FirstnameWasFarsi);
+                    }
+                    else if (!persianLettersComplete.IsMatch(memberDTO.Lastname))
+                    {
+                        return ServiceResult.Failure(AppMessage.LastnameWasFarsi);
+                    }
+                    else if (!Regex.IsMatch(memberDTO.PhoneNumber, @"^\d{11}$"))
+                    {
+                        return ServiceResult.Failure(AppMessage.PhoneNumberWasNumber);
+                    }
+                    else if (memberDTO.RegisterDate > DateTime.Now)
+                    {
+                        return ServiceResult.Failure(AppMessage.RegesterDateNotTrue);
+                    }
+                    else
+                    {
+                        Member member = new Member
+                        {
+                            SocialSecurityNumber = memberDTO.SSN,
+                            Firstname = memberDTO.Firstname,
+                            Lastname = memberDTO.Lastname,
+                            PhoneNumber = memberDTO.PhoneNumber,
+                            RegisterDate = memberDTO.RegisterDate,
+                            Address = memberDTO.Address,
+                            IsDeleted = false,
+                        };
+                        await _memberRepository.AddAsync(member);
+                        return ServiceResult.Success(AppMessage.MemberAdded);
+                    }
+                }
+                return ServiceResult.Failure(AppMessage.SSNIsAvaile);
             }
             catch
             {
@@ -45,12 +75,12 @@ namespace AllameDehkhoda.Application.Service
             try
             {
                 Member member = await _memberRepository.GetByIdAsync(id);
-                member.Borrrows = await _borrowRepository.FindAsync(m => m.MemberId == id);
+                member.Borrows = await _borrowRepository.FindAsync(m => m.MemberId == id);
                 if (member == null)
                     return ServiceResult.Failure(AppMessage.MemberNotFound);
                 else if (member.IsDeleted)
                     return ServiceResult.Failure(AppMessage.MemberAlreadyDeleted);
-                else if (member.Borrrows.Count(m => !m.IsReturn) > 0)
+                else if (member.Borrows.Count(m => !m.IsReturn) > 0)
                     return ServiceResult.Failure(AppMessage.MemberHasBorrow);
                 else
                 {
@@ -74,7 +104,7 @@ namespace AllameDehkhoda.Application.Service
             }
             else
             {
-                members = await _memberRepository.FindAsync(m => !m.IsDeleted);
+                members = await _memberRepository.GetAllAsync();
             }
             return members.Select(m => new MemberDTO
             {
@@ -86,6 +116,7 @@ namespace AllameDehkhoda.Application.Service
                 Address = m.Address,
                 RegisterDate = m.RegisterDate,
                 IsDeleted = m.IsDeleted,
+                Status = m.IsDeleted?"حذف شده":"حذف نشده"
             }).ToList();
         }
 
@@ -100,9 +131,9 @@ namespace AllameDehkhoda.Application.Service
                 Address = m.Address,
                 PhoneNumber = m.PhoneNumber,
                 RegisterDate = m.RegisterDate,
-                TotalBorrowCount = m.Borrrows.Count(),
-                ActiveBorrowCount = m.Borrrows.Count(br => !br.IsReturn),
-                Status = m.Borrrows.Any(m => !m.IsReturn) ? "فعال" : "غیر فعال",
+                TotalBorrowCount = m.Borrows.Count(),
+                ActiveBorrowCount = m.Borrows.Count(br => !br.IsReturn),
+                Status = m.Borrows.Any(m => !m.IsReturn) ? "فعال" : "غیر فعال",
             }).ToList();
         }
 
@@ -123,6 +154,8 @@ namespace AllameDehkhoda.Application.Service
                     Address = member.Address,
                     RegisterDate = member.RegisterDate,
                     IsDeleted = member.IsDeleted,
+                    Status = member.IsDeleted ? "حذف شده" : "حذف نشده"
+
                 };
             }
         }
@@ -141,6 +174,7 @@ namespace AllameDehkhoda.Application.Service
                 Address = member.Address,
                 IsDeleted = member.IsDeleted,
                 RegisterDate = member.RegisterDate,
+                Status = member.IsDeleted ? "حذف شده" : "حذف نشده"
             };
         }
 
@@ -170,18 +204,25 @@ namespace AllameDehkhoda.Application.Service
         {
             try
             {
-                Member member = await _memberRepository.GetByIdAsync(memberDTO.Id);
+                Member member = await _memberRepository.GetMemberBySSN(memberDTO.SSN);
                 if (member == null)
                     return ServiceResult.Failure(AppMessage.MemberNotFound);
-                member.Firstname = memberDTO.Firstname;
-                member.Lastname = memberDTO.Lastname;
-                member.SocialSecurityNumber = memberDTO.SSN;
-                member.PhoneNumber = memberDTO.PhoneNumber;
-                member.Address = memberDTO.Address;
-                member.RegisterDate = memberDTO.RegisterDate;
-                member.IsDeleted = memberDTO.IsDeleted;
-                await _memberRepository.UpdateAsync(member);
-                return ServiceResult.Success(AppMessage.MemberUpdated);
+                else if (member.SocialSecurityNumber == memberDTO.SSN && member.Firstname == memberDTO.Firstname && member.Lastname == memberDTO.Lastname
+                    && member.PhoneNumber == memberDTO.PhoneNumber&&member.Address==memberDTO.Address)
+                {
+                    return ServiceResult.Failure(AppMessage.NotUpdate);
+                }
+                else
+                { 
+
+                    member.SocialSecurityNumber = memberDTO.SSN;
+                    member.Firstname = memberDTO.Firstname;
+                    member.Lastname = memberDTO.Lastname;
+                    member.PhoneNumber = memberDTO.PhoneNumber;
+                    member.Address = memberDTO.Address;
+                    await _memberRepository.UpdateAsync(member);
+                    return ServiceResult.Success(AppMessage.MemberUpdated);
+                }
             }
             catch
             {

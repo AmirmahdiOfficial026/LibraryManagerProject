@@ -8,6 +8,6 @@
         public string PhoneNumber { get; set; }
         public string Address { get; set; }
         public DateTime RegisterDate { get; set; }
-        public List<Borrow> Borrrows { get; set; }
+        public List<Borrow> Borrows { get; set; }
     }
 }
